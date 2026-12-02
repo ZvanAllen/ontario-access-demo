@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const $=id=>document.getElementById(id), lang=()=>$('language').value==='fr'?'fr':'en';
+const $=id=>document.getElementById(id), lang=()=>document.documentElement.lang==='fr'?'fr':'en';
 const pick=v=>v[lang()] || v.en, pair=(en,fr)=>({en,fr});
 const text={
  tab:pair('Examples','Exemples'),
@@ -90,7 +90,7 @@ function screen(value,language){if(!data||!['en','fr'].includes(language)||typeo
 }
 function renderQuestions(){const box=$('journey-question');box.replaceChildren();add(box,'h2',pick(pair('Need records from another place?','Besoin de dossiers d’un autre lieu ?')));add(box,'p',pick(pair('Find a hospital, clinic or other place in the directory.','Trouvez un hôpital, une clinique ou un autre lieu dans le répertoire.')));button(box,pick(pair('Open the directory','Ouvrir le répertoire')),'journey-find',()=>window.NavigatorProduct.view('registry'),'primary');}
 function render(){if(!data)return;$('tab-journeys').textContent=pick(text.tab);$('journey-title').textContent=pick(text.title);$('journey-intro').textContent=pick(text.intro);const home=$('journey-options');home.replaceChildren();
- for(const j of journeys){const card=add(home,'div',undefined,'card journey-choice');const b=button(card,pick(j.title),'choose-'+j.id,()=>{selected=j.id;choices={};plan=[];built=false;clearPersonal();questionStatus='';if(j.id==='montfort'){$('language').value='fr';$('language').dispatchEvent(new Event('change'));}render();$('journey-guide').focus();},'journey-select');b.setAttribute('aria-pressed',String(selected===j.id));add(card,'p',pick(j.desc),'muted');}
+ for(const j of journeys){const card=add(home,'div',undefined,'card journey-choice');const b=button(card,pick(j.title),'choose-'+j.id,()=>{selected=j.id;choices={};plan=[];built=false;clearPersonal();questionStatus='';if(j.id==='montfort'){window.NavigatorProduct.setLanguage('fr');}render();$('journey-guide').focus();},'journey-select');b.setAttribute('aria-pressed',String(selected===j.id));add(card,'p',pick(j.desc),'muted');}
  renderGuide();renderResults();renderQuestions();
 }
 window.addEventListener('pagehide',()=>{clearPersonal();if($('journey-question-input'))$('journey-question-input').value='';});

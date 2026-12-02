@@ -12,17 +12,17 @@
     "SOURCE_SANS_LICENSE.md": "56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328",
     "SourceSans3VF-Upright.woff2": "5f16566f7a40d39b339ad26be151fa5a1ab1f0c2574c7a2e619765584a1acbd8",
     "config.js": "cb117c56c88f96a4ea698127efb71976d9fe359287d985a40e99bff46555b42d",
-    "demo-data.js": "f23b55ae7a248147b09a005e120ed0a9a0ae74b85ae6898a573f876ec7a96017",
+    "demo-data.js": "3053b5bc3907bc636a86ba841adce28019e9ca57e51c26dd54c016504aac9cbe",
     "design-tokens.css": "65ae4ceed116872be0ae0dd941df729945db2e00e101cfc13510569cc0225f8e",
-    "flow.js": "626b9b42e5c1cf950f650819a16b68a31aa4ad3a202b802d763a63196026ac86",
+    "flow.js": "0733eecb4314baee6391f9dfbfd9bb12c51b6a90c929b0f783a665e71f4d6751",
     "forms.js": "3c24807c8fb015f35f63c3d22e7d2943539b9c29c07a06ba927531ef6d786187",
     "icons.js": "d6aa6f67611c1b0c168d8e55e5e7a38daf796d8f198500359de41662e0265e59",
-    "index.html": "4e8f786e265721c7132155cc9109d10a215db1e2b0712a2db6b5675ef4f9a9b3",
-    "journeys.js": "910d8dff7a1af8e9447bcccaf6e4a25fd01e6ecf296aae985a9d256f7b4dd963",
+    "index.html": "e0ff29f659071e254fb8d95b94a6b879bef46c5fa5e6acce2d3fae558f75f8c2",
+    "journeys.js": "d4d7c0a9bef10bfbab2d3e0cca0dc9632aa72f67e88dedbdac364f6f1144bca3",
     "pdf-lib.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
-    "product.js": "0bb9172b34147c24f02fd0a6fabfa97b82bb64e3aee680be1b1e2c9ac5a664ac",
-    "registry.js": "8c9c19d6aaf20746552e8ebf780489263118103430ddd9c6aaa2391c355cb0b6",
-    "style.css": "7fc330b0065e9ca73804067739f01c598d3e022e69d585d74057c6efdba4a35c"
+    "product.js": "d20bbc26211992a6703a8fb63ebf40bd867bc2aafb8207f600f4ea9936110c8b",
+    "registry.js": "62c78c61477de81bcbf0ee1f00272631b34272f57bfed06916a21a7fcc4a02c4",
+    "style.css": "e7968c8c136b4d3c7399850681681e3e9e8314e24fe9e1023ea12932103c8ff4"
   },
   "data_quality": {
     "status": "passed",
@@ -125,7 +125,7 @@
     "ui_regression": {
       "executed": true,
       "passed": true,
-      "checks": 51
+      "checks": 77
     },
     "fixture_sha256": "46a7b93841cb7e8570f36476d6e9c6c32c582db75ad53567dd727dac77803954",
     "fixture_generated_on": "2026-12-02",
@@ -144,13 +144,13 @@
   },
   "link_checks": {
     "status": "failed",
-    "total_urls": 1189,
+    "total_urls": 1190,
     "counts": {
       "ok": 985,
       "rejected_url": 46,
       "broken": 123,
       "blocked": 10,
-      "unchecked": 7,
+      "unchecked": 8,
       "http_unverified": 4,
       "unreachable": 13,
       "timeout": 1
@@ -158,8 +158,8 @@
     "network_requests": 0,
     "successful_urls": 985,
     "broken_urls": 123,
-    "unverified_urls": 81,
-    "pending_urls": 7,
+    "unverified_urls": 82,
+    "pending_urls": 8,
     "blocked_urls": 10,
     "excluded_source_count": 1,
     "policy": "All current URLs checked against dated cache; run monitor-sources to refresh due public URLs."
@@ -167,13 +167,13 @@
   "design_quality": {
     "passed": true,
     "counts": {
-      "screens": 92,
-      "screenshots": 92,
-      "text_pairs": 7860,
-      "targets": 2974,
+      "screens": 116,
+      "screenshots": 116,
+      "text_pairs": 8796,
+      "targets": 3590,
       "axe_serious_critical": 0,
-      "axe_other": 36,
-      "axe_incomplete": 56,
+      "axe_other": 0,
+      "axe_incomplete": 74,
       "contrast": 0,
       "contrast_unverified": 0,
       "palette": 0,
@@ -182,6 +182,7 @@
       "banned": 0,
       "typography": 0,
       "css_tokens": 0,
+      "review_components": 0,
       "missing_states": 0,
       "font_failures": 0
     },

@@ -1,7 +1,7 @@
 /* Public product shell. No model, storage, analytics or personal-data endpoint. */
 (() => {
 'use strict';
-const $=id=>document.getElementById(id),language=()=>$('language').value==='fr'?'fr':'en';
+const $=id=>document.getElementById(id),language=()=>document.documentElement.lang==='fr'?'fr':'en';
 const choose=(en,fr)=>language()==='fr'?fr:en;
 const brand=window.OpenDossierConfig.name;
 let current='flow';
@@ -30,7 +30,7 @@ function addReviewStatus(parent,entry,links){
 }
 function view(name){if(!['flow','journeys','registry','about','privacy'].includes(name))return;current=name;document.body.classList.remove('flow-home');document.body.classList.remove('flow-question');if(name==='flow'&&window.NavigatorFlow?.isQuestion?.())document.body.classList.add('flow-question');if(name==='flow'&&window.NavigatorFlow?.isHome?.())document.body.classList.add('flow-home');for(const id of ['flow','journeys','registry','about','privacy']){const selected=id===name;$('view-'+id).hidden=!selected;$('tab-'+id).className=selected?'active':'';if(selected)$('tab-'+id).setAttribute('aria-current','page');else $('tab-'+id).removeAttribute('aria-current');}$('report-problem').href=issueUrl(name);}
 function translate(){
- document.documentElement.lang=language();$('main-navigation').setAttribute('aria-label',choose('Main navigation','Navigation principale'));document.title=brand+choose(' · Get your health records',' · Obtenez votre dossier de santé');$('brand-name').textContent=brand;$('footer-brand').textContent=brand+' · EN / FR';$('brand-home').setAttribute('aria-label',brand+choose(' home',' — accueil'));document.body.classList.remove('flow-home');if(current==='flow'&&window.NavigatorFlow?.isHome?.())document.body.classList.add('flow-home');
+ const other=language()==='fr'?'en':'fr';$('language').textContent=other==='fr'?'Français':'English';$('language').href='#'+other;$('language').setAttribute('lang',other);$('language').setAttribute('hreflang',other);$('main-navigation').setAttribute('aria-label',choose('Main navigation','Navigation principale'));document.title=brand+choose(' · Get your health records',' · Obtenez votre dossier de santé');$('brand-name').textContent=brand;$('footer-brand').textContent=brand+' · EN / FR';$('brand-home').setAttribute('aria-label',brand+choose(' home',' — accueil'));document.body.classList.remove('flow-home');if(current==='flow'&&window.NavigatorFlow?.isHome?.())document.body.classList.add('flow-home');
  const copy={
  'skip-link':['Skip to content','Aller au contenu'],'brand-sub':['FIND AND REQUEST HEALTH RECORDS','TROUVER ET DEMANDER DES DOSSIERS DE SANTÉ'],
  'tab-flow':['Get records','Obtenir des dossiers'],'tab-journeys':['Examples','Exemples'],'tab-registry':['Directory','Répertoire'],'tab-about':['About','À propos'],'tab-privacy':['Privacy','Confidentialité'],
@@ -73,10 +73,13 @@ function translate(){
 }
 for(const id of ['flow','journeys','registry','about','privacy'])$('tab-'+id).addEventListener('click',()=>view(id));
 $('about-privacy-link').addEventListener('click',()=>{view('privacy');$('privacy-title').focus();});
-$('language').addEventListener('change',()=>{window.history?.replaceState(null,'',language()==='fr'?'#fr':'#en');translate();});
-if(window.location?.hash==='#fr')$('language').value='fr';
+function setLanguage(value){document.documentElement.lang=value==='fr'?'fr':'en';window.history?.replaceState(null,'','#'+language());translate();$('language').dispatchEvent(new Event('change'));}
+$('language').addEventListener('click',event=>{event.preventDefault();setLanguage(language()==='fr'?'en':'fr');});
+document.documentElement.lang=window.location?.hash==='#fr'?'fr':'en';
+// Keep one navigation landmark: header on desktop, footer on phones.
+if(window.matchMedia){const desktop=window.matchMedia('(min-width: 960px)'),nav=$('main-navigation'),footer=nav.nextElementSibling;const placeNavigation=()=>{if(desktop.matches)$('masthead').insertBefore(nav,$('language').parentElement);else footer.before(nav);};desktop.addEventListener('change',placeNavigation);placeNavigation();}
 $('brand-home').addEventListener('click',event=>{event.preventDefault();window.NavigatorFlow?.reset();view('flow');});
 function icon(name){const source=window.OpenDossierIcons?.[name];if(!source||typeof DOMParser==='undefined')return null;const svg=new DOMParser().parseFromString(source,'image/svg+xml').documentElement;if(svg.localName!=='svg')return null;const n=document.importNode(svg,true);n.setAttribute('aria-hidden','true');n.setAttribute('focusable','false');n.setAttribute('class','record-icon');return n;}
-window.NavigatorProduct={view,translate,issueUrl,addReviewStatus,addProblemLink,icon};
+window.NavigatorProduct={view,translate,setLanguage,issueUrl,addReviewStatus,addProblemLink,icon};
 translate();view('flow');
 })();

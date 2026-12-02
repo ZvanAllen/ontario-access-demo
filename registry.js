@@ -1,7 +1,7 @@
 /* Public registry projection; personal search text stays in browser memory. */
 (() => {
 'use strict';
-const $=id=>document.getElementById(id),lang=()=>$('language').value==='fr'?'fr':'en';
+const $=id=>document.getElementById(id),lang=()=>document.documentElement.lang==='fr'?'fr':'en';
 const text=(en,fr)=>lang()==='fr'?fr:en;
 let bundle=null,limit=48;
 function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;}
