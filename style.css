@@ -41,3 +41,5 @@ html:has(.flow-question){scroll-padding-bottom:calc(var(--space-6) * 3)}
 .natural-details{margin:var(--space-5) 0}.natural-entry{padding:var(--space-4) 0}.natural-entry h2{font-size:var(--font-size-heading);line-height:var(--line-height-heading)}.natural-entry textarea{margin-bottom:var(--space-3)}#natural-result:not(:empty){margin-top:var(--space-5)}
 
 .settings-card{display:grid;gap:var(--space-4)}.settings-card p{margin:0}.settings-card h2{font-size:var(--font-size-heading);line-height:var(--line-height-heading)}
+
+.place-group-heading{font-size:var(--font-size-small);line-height:var(--line-height-small);font-weight:var(--font-weight-label);color:var(--ink-muted);margin:var(--space-4) 0 0}.official-form-choice{margin:var(--space-5) 0}.official-form-choice button{width:100%;margin-bottom:var(--space-3)}

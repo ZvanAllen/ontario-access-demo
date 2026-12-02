@@ -22,12 +22,13 @@
     "config.js": "cb117c56c88f96a4ea698127efb71976d9fe359287d985a40e99bff46555b42d",
     "demo-data.js": "3053b5bc3907bc636a86ba841adce28019e9ca57e51c26dd54c016504aac9cbe",
     "design-tokens.css": "65ae4ceed116872be0ae0dd941df729945db2e00e101cfc13510569cc0225f8e",
-    "flow.js": "01752f492641e4d8263e62c1063d96c538a6224ebdab2908256114cdbf6c9162",
+    "flow.js": "6be15bdb21e745185d86208a334d42a9a22b60f121a547d6077ce4dacbb0c202",
     "forms.js": "3c24807c8fb015f35f63c3d22e7d2943539b9c29c07a06ba927531ef6d786187",
     "icons.js": "d6aa6f67611c1b0c168d8e55e5e7a38daf796d8f198500359de41662e0265e59",
     "inbox.html": "5e92d51e702277d9e38169761a371430b887751da2600e2732dcddf77e9be988",
-    "index.html": "89d84aeda3743c3d70c36bc630b99837b3b870ec24665518f4dbdd678de2ec14",
+    "index.html": "37678134743e5830c1ca872d5aab0be001f58a651e0fd85f0c5e2093c89aa344",
     "journeys.js": "d4d7c0a9bef10bfbab2d3e0cca0dc9632aa72f67e88dedbdac364f6f1144bca3",
+    "letter_pdf.js": "f95bc9443b0625db12fb1636aa6a8cf08cc53ea47b2f95fa16d2087b6492cc87",
     "lifecycle-guidance.js": "564113b432ffeaf867128e36fec78e091313ba8d972d359a5b6ef97e01bb57e1",
     "lifecycle.css": "5e0e206167b19b2d55afd466f549c4d5cb47b425e5898943a5b658cd0b464800",
     "lifecycle.js": "fc9331e9d2ae26f9275bcd84f6ff1504570f649492f2e2ab3a8c18a54f416b5d",
@@ -37,10 +38,10 @@
     "product.js": "4e7b7ccf0b361f82f80d5c3a2ee66d38032a0cc137d4ec952f489b5a7dcef304",
     "registry.js": "62c78c61477de81bcbf0ee1f00272631b34272f57bfed06916a21a7fcc4a02c4",
     "settings.js": "755cbfbaf1ddfa1dac9413b4531fbccb642719211f1f727779990be31a6ec7e5",
-    "style.css": "d8b510f6d0d6aa40312d25d33178d6a2ff9994cfd35606cc02a2d49b64088976",
+    "style.css": "e3a3a2f68ed1f8b33ccd01eb8fb4c78e22e46c04d18f0815642a9900ea6b7950",
     "widget/index.html": "bfe562d133daabd27adebdb66b3aedbdc2066420bd37a0b6a9898c394b4c7e87",
     "widget/widget-data.js": "c0a1de3cacd9cfcc712fc3a938f797b24243ec329122c485d512748b3f9b8655",
-    "widget/widget.css": "6427d116ceea35db7b4f8c37ae7137e924bac8884d9f7d5d2a1c829730b61b77",
+    "widget/widget.css": "b36dcde87d8d3bdedabc753be0aa3c937eba34d4d0f7e137dcdc4616659f5837",
     "widget/widget.js": "448e0f40490bd422180ce1dbbd07a7f766e8ca942d731cdf996bd129e5cff1e2"
   },
   "inbox": {
@@ -303,7 +304,7 @@
     "ui_regression": {
       "executed": true,
       "passed": true,
-      "checks": 77
+      "checks": 81
     },
     "fixture_sha256": "46a7b93841cb7e8570f36476d6e9c6c32c582db75ad53567dd727dac77803954",
     "fixture_generated_on": "2026-12-02",
@@ -355,8 +356,8 @@
     "counts": {
       "screens": 164,
       "screenshots": 164,
-      "text_pairs": 11168,
-      "targets": 5166,
+      "text_pairs": 11224,
+      "targets": 5196,
       "axe_serious_critical": 0,
       "axe_other": 0,
       "axe_incomplete": 102,
