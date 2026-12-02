@@ -6,12 +6,16 @@
   "verified_rows": 6,
   "files_sha256": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "demo-data.js": "d2a010506ffd401d7bd164f296d29359eb5ef33baba459f3c3656b7ce8d95670",
-    "index.html": "7a0fb90559a8257d9eba00ecb1b6c2cfeff64cbc954bd14c41df95fa603fd2e3",
-    "journeys.js": "e13a3240021f4ff1b96fb2e0fdd51dd16587a724925d3fc893b1d376f2b4107d",
-    "product.js": "9063edb87d4fb482edd476477f32c3d18abbc7fd77ef66ce2a23b2f1b2d04512",
+    "PDF_LIB_LICENSE.md": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb",
+    "demo-data.js": "ad3ab51b181ec757c7427fc5741d74b7c9571a09d5b3b7f0221255c852e6701e",
+    "flow.js": "c05ece7a40b0fb50d7aaa6e47b217ee70547fec56b8a9248b2520c3def3a5676",
+    "forms.js": "3c24807c8fb015f35f63c3d22e7d2943539b9c29c07a06ba927531ef6d786187",
+    "index.html": "36032acb0f936e627da2f36127785c9637a1a87e86f2d7a3440430300fd79226",
+    "journeys.js": "697b1fc3af93c885a9594a2bee1621d66c738867efdfd228d7b3f400970f2f7d",
+    "pdf-lib.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
+    "product.js": "9e4df9a76801374bafbd50df99bdfb9cbbbc70ee1784c5cc5b39762b6a4d2b21",
     "registry.js": "18a7d8e3b42253d44148f8b2e2471a76e67ebda14513f0511b212ef0e0ba0410",
-    "style.css": "17c69ee9724c60eaff2d46109f1df54cc45a756a8c819c3b1a18f6a1cfe30015"
+    "style.css": "a98fbf4173f967825abd9dedde55307d45a94b8509041eb1c36bbdab73f57b39"
   },
   "data_quality": {
     "status": "passed",
@@ -26,7 +30,131 @@
       "3": 6
     },
     "captured_sources": 129,
-    "record_mappings": 62,
+    "record_mappings": 87,
     "forms": 29
+  },
+  "question_suite": {
+    "passed": true,
+    "question_count": 752,
+    "scenario_count": 94,
+    "thresholds": {
+      "custodian": 0.95,
+      "route": 0.95,
+      "unknown": 0.9
+    },
+    "metrics": {
+      "custodian": {
+        "correct": 752,
+        "total": 752,
+        "rate": 1
+      },
+      "route": {
+        "correct": 720,
+        "total": 720,
+        "rate": 1
+      },
+      "unknown": {
+        "correct": 96,
+        "total": 96,
+        "rate": 1
+      },
+      "record_type_fixture_consistency": {
+        "correct": 752,
+        "total": 752,
+        "rate": 1
+      },
+      "letter_boundary": {
+        "correct": 752,
+        "total": 752,
+        "rate": 1
+      },
+      "all_checks": {
+        "correct": 752,
+        "total": 752,
+        "rate": 1
+      }
+    },
+    "scenario_metrics": {
+      "custodian": {
+        "correct": 94,
+        "total": 94,
+        "rate": 1
+      },
+      "route": {
+        "correct": 90,
+        "total": 90,
+        "rate": 1
+      },
+      "unknown": {
+        "correct": 12,
+        "total": 12,
+        "rate": 1
+      },
+      "record_type_fixture_consistency": {
+        "correct": 94,
+        "total": 94,
+        "rate": 1
+      },
+      "letter_boundary": {
+        "correct": 94,
+        "total": 94,
+        "rate": 1
+      },
+      "all_checks": {
+        "correct": 94,
+        "total": 94,
+        "rate": 1
+      }
+    },
+    "critical_failures": 0,
+    "privacy": {
+      "cases": 32,
+      "positive_controls": 1,
+      "failures": 0,
+      "forbidden_effects": 0,
+      "failed_checks": []
+    },
+    "banned_phrase_hits": 0,
+    "ui_regression": {
+      "executed": true,
+      "passed": true,
+      "checks": 51
+    },
+    "fixture_sha256": "46a7b93841cb7e8570f36476d6e9c6c32c582db75ad53567dd727dac77803954",
+    "fixture_generated_on": "2026-12-02",
+    "model_calls": 0,
+    "network_calls": 0,
+    "limitations": [
+      "Generated correlated regression fixtures, not patient usability evidence.",
+      "Authored question-to-intent mappings are supplied; no natural-language interpretation is measured.",
+      "Route score compares frozen registry text; source correctness and current link health require separate checks."
+    ]
+  },
+  "request_guidance": {
+    "status": "passed",
+    "rows": 5,
+    "needs_recheck": 0
+  },
+  "link_checks": {
+    "status": "failed",
+    "total_urls": 1189,
+    "counts": {
+      "ok": 969,
+      "rejected_url": 46,
+      "broken": 123,
+      "blocked": 10,
+      "unchecked": 23,
+      "http_unverified": 4,
+      "unreachable": 13,
+      "timeout": 1
+    },
+    "network_requests": 0,
+    "successful_urls": 969,
+    "broken_urls": 123,
+    "unverified_urls": 97,
+    "pending_urls": 23,
+    "blocked_urls": 10,
+    "excluded_source_count": 1,
+    "policy": "All current URLs checked against dated cache; run monitor-sources to refresh due public URLs."
   }
 }

@@ -96,6 +96,6 @@ function render(){if(!data)return;$('tab-journeys').textContent=pick(text.tab);$
 window.addEventListener('pagehide',()=>{clearPersonal();if($('journey-question-input'))$('journey-question-input').value='';});
 window.addEventListener('pageshow',event=>{if(event.persisted)clearPersonal();});
 $('language').addEventListener('change',()=>{questionStatus='';render();});
-const ready=(async()=>{try{data=window.NAV_STATIC?window.NAV_STATIC.journeys:await(await fetch('/api/journeys',{cache:'no-store'})).json();if(!data||data.model_calls!==0)throw Error('invalid_bundle');render();window.NavigatorProduct.view('journeys');}catch{$('journey-intro').textContent=pick(text.unavailable);}})();
+const ready=(async()=>{try{data=window.NAV_STATIC?window.NAV_STATIC.journeys:await(await fetch('/api/journeys',{cache:'no-store'})).json();if(!data||data.model_calls!==0)throw Error('invalid_bundle');render();}catch{$('journey-intro').textContent=pick(text.unavailable);}})();
 window.NavigatorJourneys={ready,screen};
 })();

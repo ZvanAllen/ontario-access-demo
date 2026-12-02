@@ -1,14 +1,18 @@
 # Ontario Access
 
 An English/French navigator for finding and requesting health records in Ottawa.
-Explore examples, find a facility, read its official access instructions and prepare
-a request letter. The website runs from static files with no model calls or keys.
+Choose a record type and place of care, including an uncertain location, then
+prepare a request for yourself or someone you help. Download a letter or a supported
+official PDF filled in your browser. Examples, the directory and follow-up guidance
+are also available. The website runs from static files with no model calls or keys.
+
+The project is led by Zack van Allen and Xin Ke Law-Gallagher.
 
 Ontario Access is an independent project, not affiliated with or endorsed by a
 hospital or the Government of Ontario. It helps people find and request records;
 it does not give medical advice, log into portals or submit requests.
 
-No accounts or personal information collection. Letter fields stay in browser
+No accounts or application analytics. Form and letter fields stay in browser
 memory; only an explicit download or print creates a copy. Dates and official
 source links show when an entry was checked. Team confirmation is recorded separately.
 
@@ -22,7 +26,9 @@ Contact details are being confirmed; the About page will carry the chosen method
 
 Code: MIT (see `LICENSE`). Registry data: CC BY 4.0 (see `DATA_LICENSE`),
 crediting Ontario Access. Official source pages retain their owners' rights and
-are not republished in bulk.
+are not republished in bulk. The supported official blank PDF forms retain their
+original rights; their inclusion does not imply endorsement. The bundled pdf-lib
+library is MIT-licensed (see `PDF_LIB_LICENSE.md`).
 
 Open `index.html`, or serve this folder with
 `python -m http.server 8796 --bind 127.0.0.1`.

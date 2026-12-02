@@ -3,7 +3,7 @@
 'use strict';
 const $=id=>document.getElementById(id),language=()=>$('language').value==='fr'?'fr':'en';
 const choose=(en,fr)=>language()==='fr'?fr:en;
-let current='journeys';
+let current='flow';
 function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;}
 function sourceLink(url,label){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)return null;const a=node('a',label,'source-link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return null;}}
 function issueUrl(id='page'){
@@ -24,22 +24,38 @@ function addReviewStatus(parent,entry,links){
  a.className='checked-date';parent.append(a);
  if(changed){const name=typeof entry.name==='object'?entry.name[language()]||entry.name.en:entry['name_'+language()]||entry.name_en||choose('the organization','l’organisme');parent.append(node('p',choose('This page has changed since we last checked. Confirm details with ','Cette page a changé depuis notre dernière vérification. Confirmez les détails auprès de ')+name+'.','change-notice'));}
 }
-function view(name){if(!['journeys','registry','about'].includes(name))return;current=name;for(const id of ['journeys','registry','about']){const selected=id===name;$('view-'+id).hidden=!selected;$('tab-'+id).className=selected?'active':'';if(selected)$('tab-'+id).setAttribute('aria-current','page');else $('tab-'+id).removeAttribute('aria-current');}$('report-problem').href=issueUrl(name);}
+function view(name){if(!['flow','journeys','registry','about','privacy'].includes(name))return;current=name;for(const id of ['flow','journeys','registry','about','privacy']){const selected=id===name;$('view-'+id).hidden=!selected;$('tab-'+id).className=selected?'active':'';if(selected)$('tab-'+id).setAttribute('aria-current','page');else $('tab-'+id).removeAttribute('aria-current');}$('report-problem').href=issueUrl(name);}
 function translate(){
- document.documentElement.lang=language();document.title=choose('Ontario Access · Find and request health records','Ontario Access · Trouver et demander des dossiers de santé');
+ document.documentElement.lang=language();$('main-navigation').setAttribute('aria-label',choose('Main navigation','Navigation principale'));document.title=choose('Ontario Access · Find and request health records','Ontario Access · Trouver et demander des dossiers de santé');
  const copy={
  'skip-link':['Skip to content','Aller au contenu'],'brand-sub':['FIND AND REQUEST HEALTH RECORDS','TROUVER ET DEMANDER DES DOSSIERS DE SANTÉ'],
- 'tab-journeys':['Examples','Exemples'],'tab-registry':['Find a custodian','Trouver un dépositaire'],'tab-about':['About','À propos'],
+ 'tab-flow':['Get records','Obtenir des dossiers'],'tab-journeys':['Examples','Exemples'],'tab-registry':['Find a custodian','Trouver un dépositaire'],'tab-about':['About','À propos'],'tab-privacy':['Privacy','Confidentialité'],
  'journey-kicker':['EXAMPLES','EXEMPLES'],'about-title':['About Ontario Access','À propos d’Ontario Access'],
  'about-purpose-title':['Find and request your records','Trouver et demander vos dossiers'],
- 'about-purpose':['Ontario Access helps people in Ottawa find who holds their health records and prepare a request. Choose an example or find a facility to see its sources and access details.','Ontario Access aide les personnes à Ottawa à trouver qui détient leurs dossiers de santé et à préparer une demande. Choisissez un exemple ou un établissement pour consulter ses sources et ses modalités d’accès.'],
+ 'about-purpose':['Ontario Access helps people in Ottawa find who holds their health records and prepare a request. Use Get records, choose an example or find a facility to see its sources and access details.','Ontario Access aide les personnes à Ottawa à trouver qui détient leurs dossiers de santé et à préparer une demande. Utilisez Obtenir des dossiers, choisissez un exemple ou un établissement pour consulter ses sources et ses modalités d’accès.'],
  'about-scope':['The tool helps you find and request records. It does not give medical advice, log into portals or submit requests.','L’outil vous aide à trouver et à demander des dossiers. Il ne donne pas de conseils médicaux, ne se connecte pas aux portails et n’envoie pas de demandes.'],
  'about-independent-title':['An independent project','Un projet indépendant'],
  'about-independent':['Ontario Access is not affiliated with or endorsed by any hospital or the Government of Ontario.','Ontario Access n’est affilié à aucun hôpital ni au gouvernement de l’Ontario et n’est pas approuvé par ces organismes.'],
- 'about-team':['The project is led by Zack van Allen, with registry collaboration from Xin Ke Law-Gallagher.','Le projet est dirigé par Zack van Allen, avec la collaboration de Xin Ke Law-Gallagher pour le registre.'],
+ 'about-team':['The project is led by Zack van Allen and Xin Ke Law-Gallagher.','Le projet est dirigé conjointement par Zack van Allen et Xin Ke Law-Gallagher.'],
  'about-privacy-title':['Your information stays with you','Vos renseignements restent avec vous'],
- 'about-privacy':['We collect no personal information. There are no accounts or analytics. Details entered in a letter stay in this tab’s memory and are cleared when you reload or change examples. Only a download or print you choose creates a copy.','Nous ne recueillons aucun renseignement personnel. Il n’y a ni compte ni outil d’analyse. Les renseignements saisis dans une lettre restent en mémoire dans cet onglet et s’effacent au rechargement ou au changement d’exemple. Seuls un téléchargement ou une impression choisis créent une copie.'],
- 'about-external':['Official source and problem-report links open external websites. Keep personal information out of public issue reports. The hosting service handles ordinary web requests under its own privacy policy.','Les liens vers les sources officielles et les signalements ouvrent des sites externes. Ne mettez aucun renseignement personnel dans un signalement public. Le service d’hébergement traite les requêtes Web ordinaires selon sa propre politique de confidentialité.'],
+ 'about-privacy':['Personal details in forms and letters stay in your browser tab. The application does not send them to the project, an AI service or a health provider.','Les renseignements personnels des formulaires et des lettres restent dans votre onglet. L’application ne les transmet ni au projet, ni à un service d’IA, ni à un fournisseur de soins.'],
+ 'about-external':['Read how local fields, downloads, hosting and external links work.','Découvrez le fonctionnement des champs locaux, des téléchargements, de l’hébergement et des liens externes.'],
+ 'about-privacy-link':['Read the privacy page','Lire la page sur la confidentialité'],
+ 'privacy-title':['Your privacy','Votre confidentialité'],
+ 'privacy-intro':['Prepare your request here. You decide when to download, print or send it.','Préparez votre demande ici. Vous choisissez quand la télécharger, l’imprimer ou l’envoyer.'],
+ 'privacy-local-title':['Details you enter','Les renseignements que vous saisissez'],
+ 'privacy-local':['Names, dates of birth, health-card numbers, contact details and other request fields stay in this tab’s memory. The application does not send them to Ontario Access, GitHub, an AI service or a health provider. It does not upload documents or submit your request.','Les noms, dates de naissance, numéros de carte Santé, coordonnées et autres champs de demande restent en mémoire dans cet onglet. L’application ne les transmet ni à Ontario Access, ni à GitHub, ni à un service d’IA, ni à un fournisseur de soins. Elle ne téléverse aucun document et n’envoie pas votre demande.'],
+ 'privacy-storage':['The application has no accounts, advertising or analytics. It does not save request details in cookies or browser storage. The facility search also runs in your browser.','L’application n’a ni compte, ni publicité, ni outil d’analyse. Elle n’enregistre pas les renseignements de demande dans des témoins ou dans le stockage du navigateur. La recherche d’un établissement se fait aussi dans votre navigateur.'],
+ 'privacy-clear-title':['Clear fields and keep copies','Effacer les champs et conserver les copies'],
+ 'privacy-clear':['Use Clear fields, Start over or reload the page to clear the application’s copy. Changing the request choices or example also clears its personal fields. Your browser and device have their own settings for autofill, history and backups.','Utilisez Effacer les champs, Recommencer ou rechargez la page pour effacer la copie de l’application. Changer les choix de demande ou l’exemple efface aussi ses champs personnels. Votre navigateur et votre appareil ont leurs propres réglages de remplissage automatique, d’historique et de sauvegarde.'],
+ 'privacy-copies':['Download and Print create copies only when you choose those actions. Downloaded files and printed pages remain under your control; clearing this page does not delete them. Review the request and use the organization’s stated method to send it yourself.','Le téléchargement et l’impression créent des copies seulement lorsque vous choisissez ces actions. Les fichiers téléchargés et les pages imprimées restent sous votre contrôle; effacer cette page ne les supprime pas. Vérifiez la demande et envoyez-la vous-même selon la méthode indiquée par l’organisme.'],
+ 'privacy-host-title':['Loading this website','Le chargement du site'],
+ 'privacy-host':['The public site is hosted on GitHub Pages. Loading it connects your browser to GitHub, which may process technical information such as your IP address and request time under its own privacy policy. The form details you enter are not part of those requests.','Le site public est hébergé par GitHub Pages. Son chargement connecte votre navigateur à GitHub, qui peut traiter des renseignements techniques comme votre adresse IP et l’heure de la requête selon sa propre politique de confidentialité. Les champs que vous remplissez ne font pas partie de ces requêtes.'],
+ 'privacy-host-policy':['GitHub privacy statement','Déclaration de confidentialité de GitHub'],
+ 'privacy-links-title':['Official links and problem reports','Les liens officiels et les signalements'],
+ 'privacy-links':['Opening an official source or portal takes you to another organization’s website, where its privacy policy applies. Personal fields from this page are not added to those links.','Ouvrir une source officielle ou un portail vous mène au site d’un autre organisme, où sa politique de confidentialité s’applique. Les champs personnels de cette page ne sont pas ajoutés à ces liens.'],
+ 'privacy-reports':['Report a problem opens a public GitHub issue form. The link includes only the page or entry identifier and a standard message. Anything you choose to post there may be public. Describe the incorrect link or public detail; do not include personal names, health details, completed forms or screenshots containing personal information.','Signaler un problème ouvre un formulaire public sur GitHub. Le lien contient seulement l’identifiant de la page ou de l’entrée et un message standard. Tout ce que vous choisissez d’y publier peut être public. Décrivez le lien ou le renseignement public à corriger; n’ajoutez aucun nom personnel, renseignement de santé, formulaire rempli ou capture d’écran contenant des renseignements personnels.'],
+ 'privacy-report':['Report a website privacy problem','Signaler un problème de confidentialité du site'],
  'about-quality-title':['How we keep details current','Comment nous tenons les renseignements à jour'],
  'about-quality':['Entries link to official sources and show the date of their last check. A team confirmation has its own date. Entries without checked access details provide directory links. Report a broken link or an incorrect detail so it can be reviewed.','Les entrées renvoient aux sources officielles et indiquent la date de la dernière vérification. Une confirmation de l’équipe porte sa propre date. Les entrées sans modalités d’accès vérifiées fournissent les liens du répertoire. Signalez un lien brisé ou un détail incorrect pour qu’il soit examiné.'],
  'about-legal':['This is general information, not legal advice.','Ces renseignements sont généraux et ne constituent pas un avis juridique.'],
@@ -49,10 +65,11 @@ function translate(){
  'about-contact':['A project contact method will be added here. For a website or directory issue, use Report a problem.','Un moyen de joindre le projet sera ajouté ici. Pour un problème du site ou du répertoire, utilisez Signaler un problème.'],
  'about-report':['Report a problem','Signaler un problème'],'report-problem':['Report a problem','Signaler un problème']};
  for(const[id,values]of Object.entries(copy))$(id).textContent=choose(...values);
- $('about-report').href=issueUrl('about');$('report-problem').href=issueUrl(current);
+ $('about-report').href=issueUrl('about');$('privacy-report').href=issueUrl('privacy');$('report-problem').href=issueUrl(current);
 }
-for(const id of ['journeys','registry','about'])$('tab-'+id).addEventListener('click',()=>view(id));
+for(const id of ['flow','journeys','registry','about','privacy'])$('tab-'+id).addEventListener('click',()=>view(id));
+$('about-privacy-link').addEventListener('click',()=>{view('privacy');$('privacy-title').focus();});
 $('language').addEventListener('change',translate);
 window.NavigatorProduct={view,translate,issueUrl,addReviewStatus,addProblemLink};
-translate();view('journeys');
+translate();view('flow');
 })();
