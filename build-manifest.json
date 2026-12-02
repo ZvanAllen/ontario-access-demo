@@ -11,18 +11,166 @@
     "PDF_LIB_LICENSE.md": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb",
     "SOURCE_SANS_LICENSE.md": "56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328",
     "SourceSans3VF-Upright.woff2": "5f16566f7a40d39b339ad26be151fa5a1ab1f0c2574c7a2e619765584a1acbd8",
+    "agents.md": "96cdd5313f5fa5525db5ccec12894ed2184eee100e531fe39aa099b606462e65",
+    "api/v1/LICENSE.txt": "3c76592d0db1f314580548af4c00d190ad10169c9a4f730ff823f7e581856afa",
+    "api/v1/changelog.json": "7f1d0e903b2dade84181c51f80ddaafb708217316546502a3a7c9e3cc5e07573",
+    "api/v1/custodians.json": "5c387d66569bdf1411adf97c890f56ff18a80d377266af02d10aeb3acffcb9a2",
+    "api/v1/forms.json": "1cf230e11952cbb4f9df76610b4804ae20b1185cf2ec20411c6dc499ae22dac6",
+    "api/v1/metadata.json": "023a8263bc9d41a4417d0c3fe5e5137ad4b37b1f0defd3b6fec4152a4068d373",
+    "api/v1/record-types.json": "115bb7d68f15315ebe6bfb1a0a10a2c239d9a36c7155ed342df7dc5a1a2f00e1",
+    "api/v1/schema.json": "40cb90f8ee0962c0fbcf67a1c029be89f294da55629ed253ec40254ad3aee9d6",
     "config.js": "cb117c56c88f96a4ea698127efb71976d9fe359287d985a40e99bff46555b42d",
     "demo-data.js": "3053b5bc3907bc636a86ba841adce28019e9ca57e51c26dd54c016504aac9cbe",
     "design-tokens.css": "65ae4ceed116872be0ae0dd941df729945db2e00e101cfc13510569cc0225f8e",
-    "flow.js": "0733eecb4314baee6391f9dfbfd9bb12c51b6a90c929b0f783a665e71f4d6751",
+    "flow.js": "01752f492641e4d8263e62c1063d96c538a6224ebdab2908256114cdbf6c9162",
     "forms.js": "3c24807c8fb015f35f63c3d22e7d2943539b9c29c07a06ba927531ef6d786187",
     "icons.js": "d6aa6f67611c1b0c168d8e55e5e7a38daf796d8f198500359de41662e0265e59",
-    "index.html": "e0ff29f659071e254fb8d95b94a6b879bef46c5fa5e6acce2d3fae558f75f8c2",
+    "inbox.html": "5e92d51e702277d9e38169761a371430b887751da2600e2732dcddf77e9be988",
+    "index.html": "89d84aeda3743c3d70c36bc630b99837b3b870ec24665518f4dbdd678de2ec14",
     "journeys.js": "d4d7c0a9bef10bfbab2d3e0cca0dc9632aa72f67e88dedbdac364f6f1144bca3",
+    "lifecycle-guidance.js": "564113b432ffeaf867128e36fec78e091313ba8d972d359a5b6ef97e01bb57e1",
+    "lifecycle.css": "5e0e206167b19b2d55afd466f549c4d5cb47b425e5898943a5b658cd0b464800",
+    "lifecycle.js": "fc9331e9d2ae26f9275bcd84f6ff1504570f649492f2e2ab3a8c18a54f416b5d",
+    "llms.txt": "6200eb1188cdc758f70de1f8962fbeca0dfc5cbaf3934cd38f7e51d6108643c8",
+    "natural.js": "c9d38de3434bc3d3beb4dbb58ad8919f057d8a1e8c0b0037a12027ceac8b7963",
     "pdf-lib.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
-    "product.js": "d20bbc26211992a6703a8fb63ebf40bd867bc2aafb8207f600f4ea9936110c8b",
+    "product.js": "4e7b7ccf0b361f82f80d5c3a2ee66d38032a0cc137d4ec952f489b5a7dcef304",
     "registry.js": "62c78c61477de81bcbf0ee1f00272631b34272f57bfed06916a21a7fcc4a02c4",
-    "style.css": "e7968c8c136b4d3c7399850681681e3e9e8314e24fe9e1023ea12932103c8ff4"
+    "settings.js": "755cbfbaf1ddfa1dac9413b4531fbccb642719211f1f727779990be31a6ec7e5",
+    "style.css": "d8b510f6d0d6aa40312d25d33178d6a2ff9994cfd35606cc02a2d49b64088976",
+    "widget/index.html": "bfe562d133daabd27adebdb66b3aedbdc2066420bd37a0b6a9898c394b4c7e87",
+    "widget/widget-data.js": "c0a1de3cacd9cfcc712fc3a938f797b24243ec329122c485d512748b3f9b8655",
+    "widget/widget.css": "6427d116ceea35db7b4f8c37ae7137e924bac8884d9f7d5d2a1c829730b61b77",
+    "widget/widget.js": "448e0f40490bd422180ce1dbbd07a7f766e8ca942d731cdf996bd129e5cff1e2"
+  },
+  "inbox": {
+    "version": 1,
+    "beta": true,
+    "asset": "inbox.html",
+    "model_calls": 0,
+    "sources_sha256": {
+      "web/inbox.html": "f105670aa60c60a7373f5202afdb308c99ab89f224e510125d433706636ca364",
+      "web/inbox.js": "3f6ec33e8874900ab2477d730677aa0f0d93eec28c14582f35924c0bfcbb151d",
+      "web/inbox_crypto.js": "3d2a1587d5901cbbdf38966a9c9974187dad65297580410558c2b408e91e541c",
+      "web/inbox.css": "c059890fd60f75c3e716f210b9d1ba694af62aeb3b50b9a0a2efb35acb9b0ccf",
+      "web/inbox_vendor/pdf.js": "4f632b2d0b68a1f1ce26ed666eef7fa036532d1e3b8c14940036cdfd162ec00a",
+      "web/inbox_vendor/pdf.worker.mjs": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa",
+      "web/inbox_vendor/LICENSE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "web/inbox_vendor/provenance.json": "1d7583d441023efccea0f45dd708f439d485644923787d26b44133fb26186159"
+    },
+    "parser": {
+      "name": "pdfjs-dist",
+      "version": "6.5.438",
+      "source": "https://github.com/mozilla/pdf.js",
+      "registry": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-6.5.438.tgz",
+      "license": "Apache-2.0",
+      "transform": "Main module bundled as InboxPDF IIFE with esbuild 0.28.2; worker unchanged. No source-map URLs included.",
+      "package_lock_sha256": "8a9b0881a4a683e515efeed3a6423f22f2c6ed9d316b0689a0b21fe3ceeec349",
+      "files": {
+        "pdf.js": "4f632b2d0b68a1f1ce26ed666eef7fa036532d1e3b8c14940036cdfd162ec00a",
+        "pdf.worker.mjs": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa",
+        "LICENSE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+      }
+    }
+  },
+  "lifecycle": {
+    "passed": true,
+    "checks": 16,
+    "questions": 40,
+    "by_language": {
+      "en": {
+        "passed": 20,
+        "total": 20
+      },
+      "fr": {
+        "passed": 20,
+        "total": 20
+      }
+    },
+    "by_category": {
+      "prepared": {
+        "passed": 2,
+        "total": 2
+      },
+      "sent-receipt-unknown": {
+        "passed": 2,
+        "total": 2
+      },
+      "unknown-after-30": {
+        "passed": 2,
+        "total": 2
+      },
+      "received-waiting": {
+        "passed": 2,
+        "total": 2
+      },
+      "day-30": {
+        "passed": 2,
+        "total": 2
+      },
+      "day-31": {
+        "passed": 2,
+        "total": 2
+      },
+      "late-caregiver": {
+        "passed": 2,
+        "total": 2
+      },
+      "refused": {
+        "passed": 2,
+        "total": 2
+      },
+      "partial": {
+        "passed": 2,
+        "total": 2
+      },
+      "fee-dispute": {
+        "passed": 2,
+        "total": 2
+      },
+      "received": {
+        "passed": 2,
+        "total": 2
+      },
+      "extension-waiting": {
+        "passed": 2,
+        "total": 2
+      },
+      "extension-due": {
+        "passed": 2,
+        "total": 2
+      },
+      "extension-late": {
+        "passed": 2,
+        "total": 2
+      },
+      "short-extension": {
+        "passed": 2,
+        "total": 2
+      },
+      "manual-followup": {
+        "passed": 2,
+        "total": 2
+      },
+      "leap-year": {
+        "passed": 2,
+        "total": 2
+      },
+      "non-leap-year": {
+        "passed": 2,
+        "total": 2
+      },
+      "spring-clock": {
+        "passed": 2,
+        "total": 2
+      },
+      "year-boundary": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "failures": [],
+    "model_calls": 0
   },
   "data_quality": {
     "status": "passed",
@@ -39,6 +187,36 @@
     "captured_sources": 129,
     "record_mappings": 87,
     "forms": 29
+  },
+  "natural_language": {
+    "passed": true,
+    "metrics": {
+      "correct": 320,
+      "total": 320,
+      "rate": 1
+    },
+    "by_language": {
+      "en": {
+        "correct": 160,
+        "total": 160
+      },
+      "fr": {
+        "correct": 160,
+        "total": 160
+      }
+    },
+    "unsafe_confident_choices": 0,
+    "fixture_sha256": "15a17ac1926921c56c96a312e027486d16ffcb448392206c7fc30a1edac2c24d",
+    "existing_guided_questions": {
+      "correct": 752,
+      "total": 752,
+      "rate": 1,
+      "failures": [],
+      "scope": "Record and place only; the original supplied routing intents and route evaluation remain separate."
+    },
+    "model_calls": 0,
+    "network_calls": 0,
+    "limitations": "Authored administrative seeds, four variants per language. No patient data or model calls. Development regression set, not an independent human evaluation."
   },
   "question_suite": {
     "passed": true,
@@ -164,16 +342,24 @@
     "excluded_source_count": 1,
     "policy": "All current URLs checked against dated cache; run monitor-sources to refresh due public URLs."
   },
+  "inbox_checks": {
+    "passed": true,
+    "checks": 43,
+    "post_document_network_requests": 0,
+    "browser_errors": 0,
+    "console_content_leaks": 0,
+    "candidate_sha256": "5e92d51e702277d9e38169761a371430b887751da2600e2732dcddf77e9be988"
+  },
   "design_quality": {
     "passed": true,
     "counts": {
-      "screens": 116,
-      "screenshots": 116,
-      "text_pairs": 8796,
-      "targets": 3590,
+      "screens": 164,
+      "screenshots": 164,
+      "text_pairs": 11168,
+      "targets": 5166,
       "axe_serious_critical": 0,
       "axe_other": 0,
-      "axe_incomplete": 74,
+      "axe_incomplete": 102,
       "contrast": 0,
       "contrast_unverified": 0,
       "palette": 0,

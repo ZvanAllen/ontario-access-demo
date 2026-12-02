@@ -1,0 +1,21 @@
+# OpenDossier
+
+> Public, bilingual guidance for finding and requesting health records in Ottawa. Data is independent of hospitals and government. No patient records are available through these endpoints.
+
+## Data
+
+- [API metadata](https://zackvanallen.com/ontario-access-demo/api/v1/metadata.json): snapshot date, content version, verification levels, licences and file hashes.
+- [Places](https://zackvanallen.com/ontario-access-demo/api/v1/custodians.json): directory entries and source-supported request guidance.
+- [Record types](https://zackvanallen.com/ontario-access-demo/api/v1/record-types.json): English and French names and IDs.
+- [Official forms](https://zackvanallen.com/ontario-access-demo/api/v1/forms.json): original links and form metadata, never filled forms.
+- [JSON Schema](https://zackvanallen.com/ontario-access-demo/api/v1/schema.json): v1 dataset envelope and directory boundary.
+- [Data changes](https://zackvanallen.com/ontario-access-demo/api/v1/changelog.json): added, changed and removed public entity IDs by snapshot.
+- [Agent instructions](https://zackvanallen.com/ontario-access-demo/agents.md): how to interpret status and cite the data.
+
+## Use
+
+Cite the official source URL and last-checked date. Level 0 provides directory links only. Levels 1 and 2 are automated source checks; level 3 records a human check. A needs_recheck flag overrides any claim that information is currently confirmed. Do not invent missing fees, timelines, routes or form requirements. The navigator helps prepare a request; it does not log into portals or send it.
+
+## Licence
+
+Project-authored data: CC BY 4.0, credit OpenDossier contributors and the snapshot date. Official pages, forms and quotations retain their owners’ rights. [Licence](https://zackvanallen.com/ontario-access-demo/api/v1/LICENSE.txt).

@@ -1,0 +1,14 @@
+/* Local tracker surfaces use the shared design tokens. */
+.lifecycle-offer{margin:var(--space-6) 0;padding:var(--space-5);background:var(--ground-alt);border-radius:var(--radius-md)}
+.lifecycle-offer h2{font-size:var(--font-size-heading);line-height:var(--line-height-heading)}
+.lifecycle-list{display:grid;gap:var(--space-5);margin:var(--space-5) 0}
+.lifecycle-card h2,.lifecycle-detail h2{font-size:var(--font-size-heading);line-height:var(--line-height-heading)}
+.lifecycle-card button{width:100%}.lifecycle-card p:last-child{margin-bottom:0}
+.lifecycle-detail{margin-top:var(--space-6);border-top:1px solid var(--divider);padding-top:var(--space-5)}
+.lifecycle-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5);margin:var(--space-5) 0}
+.lifecycle-fields>div{min-width:0}.lifecycle-fields input,.lifecycle-fields select,.lifecycle-fields textarea{max-width:100%}
+.lifecycle-detail h3{margin-top:var(--space-5)}.lifecycle-date{font-weight:var(--font-weight-heading)}
+.lifecycle-detail .timeline{margin-top:var(--space-5)}
+#lifecycle-status:empty{display:none}#lifecycle-draft{margin-top:var(--space-6)}#lifecycle-print{display:none}
+#lifecycle-detail-title:focus-visible,#lifecycle-draft-title:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
+@media print{body.printing-lifecycle> :not(#lifecycle-print){display:none!important}body.printing-lifecycle>#lifecycle-print{display:block!important;background:var(--ground);color:var(--ink)}#lifecycle-print pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--font-sans);font-size:var(--font-size-small);line-height:var(--line-height-small)}}
