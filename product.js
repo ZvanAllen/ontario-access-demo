@@ -3,12 +3,13 @@
 'use strict';
 const $=id=>document.getElementById(id),language=()=>$('language').value==='fr'?'fr':'en';
 const choose=(en,fr)=>language()==='fr'?fr:en;
+const brand=window.OpenDossierConfig.name;
 let current='flow';
 function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;}
 function sourceLink(url,label){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)return null;const a=node('a',label,'source-link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return null;}}
 function issueUrl(id='page'){
  const safeId=typeof id==='string'&&/^[a-z0-9-]{1,100}$/.test(id)?id:'page';
- const title='Ontario Access: '+safeId;
+ const title=brand+': '+safeId;
  const body=choose('Describe the incorrect link or public information. Please do not include names, health details, documents or other personal information.','Décrivez le lien ou le renseignement public à corriger. N’incluez aucun nom, renseignement de santé, document ou autre renseignement personnel.');
  return 'https://github.com/ZvanAllen/ontario-access-demo/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
 }
@@ -18,24 +19,27 @@ function addReviewStatus(parent,entry,links){
  const confirmed=entry.human_confirmed_on||(!entry.draft&&entry.reviewed_on)||entry.verified_on||'';
  const level=Number(entry.verification_level??(entry.tier==='verified'||entry.draft===false?3:0));
  const stale=checked&&/^\d{4}-\d{2}-\d{2}$/.test(checked)&&(Date.now()-Date.parse(checked+'T00:00:00Z'))>90*86400000;
- const changed=entry.needs_recheck===true||entry.needs_recheck==='true'||Boolean(stale);
- const label=confirmed&&level===3&&!changed?choose('Confirmed by our team ','Confirmé par notre équipe le ')+confirmed:choose('Last checked ','Dernière vérification : ')+(checked||choose('not recorded','date non indiquée'));
+ const flagged=entry.needs_recheck===true||entry.needs_recheck==='true';
+ const changed=flagged&&entry.source_changed===true;
+ const reviewDue=flagged||Boolean(stale);
+ const label=choose('Last checked ','Dernière vérification : ')+(checked||choose('not recorded','date non indiquée'));
  const a=sourceLink((links||entry.source_urls||entry.sources||[])[0],label)||node('span',label);
  a.className='checked-date';parent.append(a);
- if(changed){const name=typeof entry.name==='object'?entry.name[language()]||entry.name.en:entry['name_'+language()]||entry.name_en||choose('the organization','l’organisme');parent.append(node('p',choose('This page has changed since we last checked. Confirm details with ','Cette page a changé depuis notre dernière vérification. Confirmez les détails auprès de ')+name+'.','change-notice'));}
+ if(confirmed&&level===3&&!reviewDue){const badge=node('span',choose('Confirmed by our team ','Confirmé par notre équipe le ')+confirmed,'confirmed-badge');parent.append(badge);}
+ if(reviewDue){const name=typeof entry.name==='object'?entry.name[language()]||entry.name.en:entry['name_'+language()]||entry.name_en||choose('the organization','l’organisme');const notice=changed?choose('This page has changed since we last checked. Confirm details with ','Cette page a changé depuis notre dernière vérification. Confirmez les détails auprès de '):choose('This information is due for review. Confirm details with ','Ces renseignements doivent être vérifiés de nouveau. Confirmez les détails auprès de ');parent.append(node('p',notice+name+'.','change-notice'));}
 }
-function view(name){if(!['flow','journeys','registry','about','privacy'].includes(name))return;current=name;for(const id of ['flow','journeys','registry','about','privacy']){const selected=id===name;$('view-'+id).hidden=!selected;$('tab-'+id).className=selected?'active':'';if(selected)$('tab-'+id).setAttribute('aria-current','page');else $('tab-'+id).removeAttribute('aria-current');}$('report-problem').href=issueUrl(name);}
+function view(name){if(!['flow','journeys','registry','about','privacy'].includes(name))return;current=name;document.body.classList.remove('flow-home');document.body.classList.remove('flow-question');if(name==='flow'&&window.NavigatorFlow?.isQuestion?.())document.body.classList.add('flow-question');if(name==='flow'&&window.NavigatorFlow?.isHome?.())document.body.classList.add('flow-home');for(const id of ['flow','journeys','registry','about','privacy']){const selected=id===name;$('view-'+id).hidden=!selected;$('tab-'+id).className=selected?'active':'';if(selected)$('tab-'+id).setAttribute('aria-current','page');else $('tab-'+id).removeAttribute('aria-current');}$('report-problem').href=issueUrl(name);}
 function translate(){
- document.documentElement.lang=language();$('main-navigation').setAttribute('aria-label',choose('Main navigation','Navigation principale'));document.title=choose('Ontario Access · Find and request health records','Ontario Access · Trouver et demander des dossiers de santé');
+ document.documentElement.lang=language();$('main-navigation').setAttribute('aria-label',choose('Main navigation','Navigation principale'));document.title=brand+choose(' · Get your health records',' · Obtenez votre dossier de santé');$('brand-name').textContent=brand;$('footer-brand').textContent=brand+' · EN / FR';$('brand-home').setAttribute('aria-label',brand+choose(' home',' — accueil'));document.body.classList.remove('flow-home');if(current==='flow'&&window.NavigatorFlow?.isHome?.())document.body.classList.add('flow-home');
  const copy={
  'skip-link':['Skip to content','Aller au contenu'],'brand-sub':['FIND AND REQUEST HEALTH RECORDS','TROUVER ET DEMANDER DES DOSSIERS DE SANTÉ'],
- 'tab-flow':['Get records','Obtenir des dossiers'],'tab-journeys':['Examples','Exemples'],'tab-registry':['Find a custodian','Trouver un dépositaire'],'tab-about':['About','À propos'],'tab-privacy':['Privacy','Confidentialité'],
- 'journey-kicker':['EXAMPLES','EXEMPLES'],'about-title':['About Ontario Access','À propos d’Ontario Access'],
+ 'tab-flow':['Get records','Obtenir des dossiers'],'tab-journeys':['Examples','Exemples'],'tab-registry':['Directory','Répertoire'],'tab-about':['About','À propos'],'tab-privacy':['Privacy','Confidentialité'],
+ 'journey-kicker':['EXAMPLES','EXEMPLES'],'about-title':['About __PRODUCT_NAME__','À propos du projet __PRODUCT_NAME__'],
  'about-purpose-title':['Find and request your records','Trouver et demander vos dossiers'],
- 'about-purpose':['Ontario Access helps people in Ottawa find who holds their health records and prepare a request. Use Get records, choose an example or find a facility to see its sources and access details.','Ontario Access aide les personnes à Ottawa à trouver qui détient leurs dossiers de santé et à préparer une demande. Utilisez Obtenir des dossiers, choisissez un exemple ou un établissement pour consulter ses sources et ses modalités d’accès.'],
+ 'about-purpose':['__PRODUCT_NAME__ helps you get your health records in Ottawa. Choose the records you need, find the right place and prepare a request to send.','__PRODUCT_NAME__ vous aide à obtenir votre dossier de santé à Ottawa. Choisissez vos documents, trouvez à qui les demander et préparez une demande prête à envoyer.'],
  'about-scope':['The tool helps you find and request records. It does not give medical advice, log into portals or submit requests.','L’outil vous aide à trouver et à demander des dossiers. Il ne donne pas de conseils médicaux, ne se connecte pas aux portails et n’envoie pas de demandes.'],
  'about-independent-title':['An independent project','Un projet indépendant'],
- 'about-independent':['Ontario Access is not affiliated with or endorsed by any hospital or the Government of Ontario.','Ontario Access n’est affilié à aucun hôpital ni au gouvernement de l’Ontario et n’est pas approuvé par ces organismes.'],
+ 'about-independent':['__PRODUCT_NAME__ is not affiliated with or endorsed by any hospital or the Government of Ontario.','__PRODUCT_NAME__ n’est affilié à aucun hôpital ni au gouvernement de l’Ontario et n’est pas approuvé par ces organismes.'],
  'about-team':['The project is led by Zack van Allen and Xin Ke Law-Gallagher.','Le projet est dirigé conjointement par Zack van Allen et Xin Ke Law-Gallagher.'],
  'about-privacy-title':['Your information stays with you','Vos renseignements restent avec vous'],
  'about-privacy':['Personal details in forms and letters stay in your browser tab. The application does not send them to the project, an AI service or a health provider.','Les renseignements personnels des formulaires et des lettres restent dans votre onglet. L’application ne les transmet ni au projet, ni à un service d’IA, ni à un fournisseur de soins.'],
@@ -44,7 +48,7 @@ function translate(){
  'privacy-title':['Your privacy','Votre confidentialité'],
  'privacy-intro':['Prepare your request here. You decide when to download, print or send it.','Préparez votre demande ici. Vous choisissez quand la télécharger, l’imprimer ou l’envoyer.'],
  'privacy-local-title':['Details you enter','Les renseignements que vous saisissez'],
- 'privacy-local':['Names, dates of birth, health-card numbers, contact details and other request fields stay in this tab’s memory. The application does not send them to Ontario Access, GitHub, an AI service or a health provider. It does not upload documents or submit your request.','Les noms, dates de naissance, numéros de carte Santé, coordonnées et autres champs de demande restent en mémoire dans cet onglet. L’application ne les transmet ni à Ontario Access, ni à GitHub, ni à un service d’IA, ni à un fournisseur de soins. Elle ne téléverse aucun document et n’envoie pas votre demande.'],
+ 'privacy-local':['Names, dates of birth, health-card numbers, contact details and other request fields stay in this tab’s memory. The application does not send them to __PRODUCT_NAME__, GitHub, an AI service or a health provider. It does not upload documents or submit your request.','Les noms, dates de naissance, numéros de carte Santé, coordonnées et autres champs de demande restent en mémoire dans cet onglet. L’application ne les transmet ni à __PRODUCT_NAME__, ni à GitHub, ni à un service d’IA, ni à un fournisseur de soins. Elle ne téléverse aucun document et n’envoie pas votre demande.'],
  'privacy-storage':['The application has no accounts, advertising or analytics. It does not save request details in cookies or browser storage. The facility search also runs in your browser.','L’application n’a ni compte, ni publicité, ni outil d’analyse. Elle n’enregistre pas les renseignements de demande dans des témoins ou dans le stockage du navigateur. La recherche d’un établissement se fait aussi dans votre navigateur.'],
  'privacy-clear-title':['Clear fields and keep copies','Effacer les champs et conserver les copies'],
  'privacy-clear':['Use Clear fields, Start over or reload the page to clear the application’s copy. Changing the request choices or example also clears its personal fields. Your browser and device have their own settings for autofill, history and backups.','Utilisez Effacer les champs, Recommencer ou rechargez la page pour effacer la copie de l’application. Changer les choix de demande ou l’exemple efface aussi ses champs personnels. Votre navigateur et votre appareil ont leurs propres réglages de remplissage automatique, d’historique et de sauvegarde.'],
@@ -64,12 +68,15 @@ function translate(){
  'about-source':['View the public repository','Consulter le dépôt public'],'about-contact-title':['Contact','Nous joindre'],
  'about-contact':['A project contact method will be added here. For a website or directory issue, use Report a problem.','Un moyen de joindre le projet sera ajouté ici. Pour un problème du site ou du répertoire, utilisez Signaler un problème.'],
  'about-report':['Report a problem','Signaler un problème'],'report-problem':['Report a problem','Signaler un problème']};
- for(const[id,values]of Object.entries(copy))$(id).textContent=choose(...values);
+ for(const[id,values]of Object.entries(copy))$(id).textContent=choose(...values).replaceAll('__PRODUCT_NAME__',brand);
  $('about-report').href=issueUrl('about');$('privacy-report').href=issueUrl('privacy');$('report-problem').href=issueUrl(current);
 }
 for(const id of ['flow','journeys','registry','about','privacy'])$('tab-'+id).addEventListener('click',()=>view(id));
 $('about-privacy-link').addEventListener('click',()=>{view('privacy');$('privacy-title').focus();});
-$('language').addEventListener('change',translate);
-window.NavigatorProduct={view,translate,issueUrl,addReviewStatus,addProblemLink};
+$('language').addEventListener('change',()=>{window.history?.replaceState(null,'',language()==='fr'?'#fr':'#en');translate();});
+if(window.location?.hash==='#fr')$('language').value='fr';
+$('brand-home').addEventListener('click',event=>{event.preventDefault();window.NavigatorFlow?.reset();view('flow');});
+function icon(name){const source=window.OpenDossierIcons?.[name];if(!source||typeof DOMParser==='undefined')return null;const svg=new DOMParser().parseFromString(source,'image/svg+xml').documentElement;if(svg.localName!=='svg')return null;const n=document.importNode(svg,true);n.setAttribute('aria-hidden','true');n.setAttribute('focusable','false');n.setAttribute('class','record-icon');return n;}
+window.NavigatorProduct={view,translate,issueUrl,addReviewStatus,addProblemLink,icon};
 translate();view('flow');
 })();

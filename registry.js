@@ -7,7 +7,7 @@ let bundle=null,limit=48;
 function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;}
 function link(value,label){try{const u=new URL(value);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return null;const a=node('a',label||u.hostname,'source-link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return null;}}
 const usable=r=>Number(r.verification_level??(r.tier==='verified'?3:0))>=1;
-const names={hospital:['Hospital','Hôpital'],lab:['Laboratory','Laboratoire'],imaging:['Imaging clinic','Clinique d’imagerie'],primary_care:['Primary care','Soins primaires'],public_health:['Public health','Santé publique'],home_care:['Home care','Soins à domicile'],paramedic:['Paramedic service','Service paramédic'],regulator:['Complaints and access guidance','Plaintes et conseils sur l’accès'],other:['Other organization','Autre organisme']};
+const names={hospital:['Hospital','Hôpital'],lab:['Laboratory','Laboratoire'],imaging:['Imaging clinic','Clinique d’imagerie'],primary_care:['Family doctor or clinic','Médecin de famille ou clinique'],public_health:['Public health','Santé publique'],home_care:['Home care','Soins à domicile'],paramedic:['Paramedic service','Service paramédic'],regulator:['Complaints and access guidance','Plaintes et conseils sur l’accès'],other:['Other organization','Autre organisme']};
 function renderCards(){
  if(!bundle)return;
  const query=$('registry-search').value.trim().toLocaleLowerCase(),area=$('registry-region').value,tier=$('registry-tier').value;
@@ -21,7 +21,7 @@ function renderCards(){
   card.append(node('p',text(...(names[r.type]||names.other))+' · '+r.region.split(';').join(' · '),'small muted'));
   window.NavigatorProduct.addReviewStatus(card,r);
   if(usable(r)){
-   const fields=[['record_types','Record types','Types de dossiers'],['access_route','How to request','Comment demander'],[lang()==='fr'?'contact_fr':'contact_en','Contact','Coordonnées'],['fees','Cost','Frais'],['turnaround','Response time','Délai de réponse'],['record_format','Format','Format'],['languages','Languages','Langues'],['id_requirements','Identification','Pièces d’identité']];
+   const fields=[['record_types','Record types','Types de dossiers'],['access_route','How to ask','Comment demander'],[lang()==='fr'?'contact_fr':'contact_en','Contact','Coordonnées'],['fees','Cost','Frais'],['turnaround','Response time','Délai de réponse'],['record_format','Format','Format'],['languages','Languages','Langues'],['id_requirements','Identification','Pièces d’identité']];
    const dl=node('dl');
    for(const[key,en,fr]of fields){let value=r[key];
     const gkey=key==='contact_en'||key==='contact_fr'?'contact':key,gv=r.guidance?.[gkey];

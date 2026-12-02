@@ -1,4 +1,4 @@
-# Ontario Access
+# OpenDossier
 
 An English/French navigator for finding and requesting health records in Ottawa.
 Choose a record type and place of care, including an uncertain location, then
@@ -8,7 +8,7 @@ are also available. The website runs from static files with no model calls or ke
 
 The project is led by Zack van Allen and Xin Ke Law-Gallagher.
 
-Ontario Access is an independent project, not affiliated with or endorsed by a
+OpenDossier is an independent project, not affiliated with or endorsed by a
 hospital or the Government of Ontario. It helps people find and request records;
 it does not give medical advice, log into portals or submit requests.
 
@@ -16,7 +16,7 @@ No accounts or application analytics. Form and letter fields stay in browser
 memory; only an explicit download or print creates a copy. Dates and official
 source links show when an entry was checked. Team confirmation is recorded separately.
 
-[Use Ontario Access](https://zackvanallen.com/ontario-access-demo/)
+[Use OpenDossier](https://zackvanallen.com/ontario-access-demo/)
 
 [Report a problem](https://github.com/ZvanAllen/ontario-access-demo/issues/new?title=Records-access%20information%20problem)
 Please include the facility and the public information that needs correcting.
@@ -25,10 +25,13 @@ Do not include patient information in a public issue.
 Contact details are being confirmed; the About page will carry the chosen method.
 
 Code: MIT (see `LICENSE`). Registry data: CC BY 4.0 (see `DATA_LICENSE`),
-crediting Ontario Access. Official source pages retain their owners' rights and
+crediting OpenDossier. Official source pages retain their owners' rights and
 are not republished in bulk. The supported official blank PDF forms retain their
 original rights; their inclusion does not imply endorsement. The bundled pdf-lib
 library is MIT-licensed (see `PDF_LIB_LICENSE.md`).
+Source Sans 3 is self-hosted under the SIL Open Font License
+(`SOURCE_SANS_LICENSE.md`); Lucide icons under ISC with included upstream notices
+(`LUCIDE_LICENSE.md`). Fonts and icons make no third-party requests.
 
 Open `index.html`, or serve this folder with
 `python -m http.server 8796 --bind 127.0.0.1`.

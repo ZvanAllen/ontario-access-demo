@@ -9,14 +9,14 @@ const text={
  care:pair('1 · Where were the records created?','1 · Où les documents ont-ils été créés ?'),
  build:pair('Build my checklist','Créer ma liste'),
  checklist:pair('2 · Your records checklist','2 · Votre liste de documents'),
- likely:pair('Likely holder','Dépositaire probable'),
+ likely:pair('Place to ask','Lieu où demander'),
  uncertain:pair('What to confirm','À confirmer'),
- path:pair('Access pathway','Démarche d’accès'),
+ path:pair('How to get your records','Comment obtenir vos documents'),
  source:pair('Official source','Source officielle'),
  letters:pair('3 · Prepare your letters','3 · Préparer vos lettres'),
  local:pair('Fill the fields you need, or leave the placeholders to complete later. These fields stay in this tab until you choose to download or print.','Remplissez les champs utiles ou laissez-les à remplir plus tard. Ces champs restent dans cet onglet jusqu’au téléchargement ou à l’impression que vous choisissez.'),
  clear:pair('Clear fields','Effacer les champs'),
- draft:pair('PHIPA access-request letter','Lettre de demande d’accès en vertu de la LPRPS'),
+ draft:pair('Health records request letter','Lettre de demande de dossier de santé'),
  download:pair('Download letter (.txt)','Télécharger la lettre (.txt)'),
  print:pair('Print letter','Imprimer la lettre'),
  none:pair('Choose at least one place that provided care.','Choisissez au moins un lieu de soins.'),
@@ -37,7 +37,7 @@ function usable(card){return Number(card.verification_level??(card.draft?0:3))>=
 function links(parent,card){const box=add(parent,'div',undefined,'journey-links');card.sources.forEach((u,i)=>{try{const url=new URL(u);if(!['https:','http:'].includes(url.protocol)||url.username||url.password)return;const a=add(box,'a',pick(text.source)+' '+(i+1),'source-link');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';}catch{ /* omit unsafe edited links */ }});window.NavigatorProduct.addProblemLink(box,card.id);}
 function name(card){return pick(card.name);}
 function recordNames(item){return item.records.map(k=>pick(data.record_types[k]));}
-function selectControl(parent,id,label,options,initial){const box=add(parent,'div');const lab=add(box,'label',pick(label));lab.setAttribute('for','journey-'+id);const select=add(box,'select');select.id='journey-'+id;options.forEach(([v,t])=>{const o=add(select,'option',pick(t));o.value=v;});choices[id]??=initial;select.value=choices[id];select.addEventListener('change',()=>{choices[id]=select.value;plan=[];built=false;personal={};renderResults();});}
+function selectControl(parent,id,label,options,initial){const box=add(parent,'div');const lab=add(box,'label',pick(label));lab.setAttribute('for','journey-'+id);const select=add(box,'select');select.id='journey-'+id;options.forEach(([v,t])=>{const o=add(select,'option',pick(t));o.value=v;});choices[id]??=initial;select.value=choices[id];if(id==='imaging'){const summary=add(box,'p',pick(options.find(o=>o[0]===choices[id])?.[1]||pair('','')),'selection-summary');summary.id='journey-imaging-selection';select.setAttribute('aria-describedby',summary.id);for(const option of select.children)if(option.value===choices[id])option.textContent=pick(pair('Selected place below','Lieu choisi ci-dessous'));}select.addEventListener('change',()=>{choices[id]=select.value;plan=[];built=false;personal={};renderGuide();renderResults();$('journey-'+id)?.focus();});}
 const testOptions=[['both',pair('Lab results and imaging','Laboratoire et imagerie')],['labs',pair('Lab results','Résultats de laboratoire')],['images',pair('Imaging reports and images','Rapports et images d’imagerie')],['none',pair('No additional tests','Aucun autre examen')]];
 function renderGuide(){const box=$('journey-guide');box.replaceChildren();box.hidden=!selected;if(!selected)return;add(box,'h2',pick(text.care));
  add(box,'p',pick(pair('Choose the place and record types for this request.','Choisissez le lieu et les types de documents pour cette demande.')),'muted');
@@ -75,8 +75,8 @@ function renderResults(){const box=$('journey-results');box.replaceChildren();bo
  for(const item of plan){const card=data.custodians[item.id],entry=add(list,'article',undefined,'card checklist-item');add(entry,'h3',name(card));status(entry,card);if(usable(card)){const ul=add(entry,'ul');recordNames(item).forEach(r=>add(ul,'li',r));add(entry,'p',pick(text.uncertain)+': '+pick(card.uncertainty),'small');}links(entry,card);}
  const guided=plan.filter(item=>usable(data.custodians[item.id]));if(!guided.length)return;
  const paths=add(box,'div',undefined,'journey-pathways');
- for(const item of guided){const card=data.custodians[item.id],entry=add(paths,'article',undefined,'card journey-pathway');add(entry,'h3',pick(text.path)+' · '+name(card));status(entry,card);const ol=add(entry,'ol');pick(card.steps).forEach(step=>add(ol,'li',step));if(pick(card.contact))add(entry,'p',pick(card.contact));links(entry,card);}
- add(box,'h2',pick(text.letters));add(box,'p',pick(text.local),'notice');
+ for(const item of guided){const card=data.custodians[item.id],entry=add(paths,'article',undefined,'card journey-pathway');add(entry,'h3',pick(text.path)+' · '+name(card));status(entry,card);const ol=add(entry,'ol',undefined,'timeline');pick(card.steps).forEach(step=>add(ol,'li',step));if(pick(card.contact))add(entry,'p',pick(card.contact));links(entry,card);}
+ add(box,'h2',pick(text.letters));add(box,'p',pick(text.local),'local-note');
  const editor=add(box,'div',undefined,'card letter-editor'),inputs=add(editor,'div',undefined,'journey-controls');
  for(const[id,label]of fields){const wrap=add(inputs,'div'),lab=add(wrap,'label',pick(label));lab.setAttribute('for','local-'+id);const input=add(wrap,'input');input.id='local-'+id;input.type='text';input.maxLength=120;input.autocomplete='off';input.spellcheck=false;input.value=personal[id]||'';input.addEventListener('input',()=>{personal[id]=input.value.slice(0,120);updateLetters();});}
  button(editor,pick(text.clear),'clear-letter-fields',clearPersonal);
@@ -88,7 +88,7 @@ function screen(value,language){if(!data||!['en','fr'].includes(language)||typeo
  const matches=kind=>data.privacy_rules[kind][language].some(p=>new RegExp('^(?:'+p+')$','u').test(normalized));
  return matches('clinical')?'clinical_abstention':matches('administrative')?'replay_only':'privacy_block';
 }
-function renderQuestions(){const box=$('journey-question');box.replaceChildren();add(box,'h2',pick(pair('Need records from another place?','Besoin de dossiers d’un autre lieu ?')));add(box,'p',pick(pair('Find a hospital, clinic or other custodian in the directory.','Trouvez un hôpital, une clinique ou un autre dépositaire dans le répertoire.')));button(box,pick(pair('Find a custodian','Trouver un dépositaire')),'journey-find',()=>window.NavigatorProduct.view('registry'),'primary');}
+function renderQuestions(){const box=$('journey-question');box.replaceChildren();add(box,'h2',pick(pair('Need records from another place?','Besoin de dossiers d’un autre lieu ?')));add(box,'p',pick(pair('Find a hospital, clinic or other place in the directory.','Trouvez un hôpital, une clinique ou un autre lieu dans le répertoire.')));button(box,pick(pair('Open the directory','Ouvrir le répertoire')),'journey-find',()=>window.NavigatorProduct.view('registry'),'primary');}
 function render(){if(!data)return;$('tab-journeys').textContent=pick(text.tab);$('journey-title').textContent=pick(text.title);$('journey-intro').textContent=pick(text.intro);const home=$('journey-options');home.replaceChildren();
  for(const j of journeys){const card=add(home,'div',undefined,'card journey-choice');const b=button(card,pick(j.title),'choose-'+j.id,()=>{selected=j.id;choices={};plan=[];built=false;clearPersonal();questionStatus='';if(j.id==='montfort'){$('language').value='fr';$('language').dispatchEvent(new Event('change'));}render();$('journey-guide').focus();},'journey-select');b.setAttribute('aria-pressed',String(selected===j.id));add(card,'p',pick(j.desc),'muted');}
  renderGuide();renderResults();renderQuestions();

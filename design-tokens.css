@@ -1,0 +1,58 @@
+/* Generated from design/tokens.json; edit the source tokens. */
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("./SourceSans3VF-Upright.woff2") format("woff2"); }
+:root {
+  --ground: #FFFFFF;
+  --ground-alt: #F3EFEC;
+  --ink: #1B1B1F;
+  --ink-muted: #4A4A52;
+  --accent: #A64B23;
+  --accent-strong: #7E3818;
+  --accent-soft: #FBEDE6;
+  --accent-tint: #E9B49A;
+  --border: #DDD6D1;
+  --divider: #EEE7E2;
+  --dark-surface: #1B1B1F;
+  --dark-raised: #2B2B31;
+  --on-dark: #FFFFFF;
+  --on-dark-muted: #D9D4D0;
+  --on-dark-accent: #F2C7B2;
+  --notice-bg: #FFF4DB;
+  --notice-ink: #7A4F00;
+  --confirmed-bg: #E6F2E8;
+  --confirmed-ink: #2F6B3A;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-pill: 999px;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-size-display: 40px;
+  --line-height-display: 42px;
+  --font-weight-display: 800;
+  --font-size-title: 34px;
+  --line-height-title: 38px;
+  --font-weight-title: 800;
+  --font-size-heading: 28px;
+  --line-height-heading: 32px;
+  --font-weight-heading: 800;
+  --font-size-lead: 19px;
+  --line-height-lead: 28px;
+  --font-weight-lead: 400;
+  --font-size-body: 18px;
+  --line-height-body: 26px;
+  --font-weight-body: 400;
+  --font-size-label: 19px;
+  --line-height-label: 24px;
+  --font-weight-label: 600;
+  --font-size-small: 15px;
+  --line-height-small: 22px;
+  --font-weight-small: 400;
+  --font-size-caption: 13px;
+  --line-height-caption: 18px;
+  --font-weight-caption: 400;
+  --tracking-heading: -0.02em;
+}

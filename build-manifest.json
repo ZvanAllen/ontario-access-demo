@@ -1,21 +1,28 @@
 {
   "format": "ontario-access-v1",
+  "product_name": "OpenDossier",
   "mode": "static",
   "model_calls": 0,
   "registry_rows": 703,
   "verified_rows": 6,
   "files_sha256": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LUCIDE_LICENSE.md": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57",
     "PDF_LIB_LICENSE.md": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb",
-    "demo-data.js": "ad3ab51b181ec757c7427fc5741d74b7c9571a09d5b3b7f0221255c852e6701e",
-    "flow.js": "c05ece7a40b0fb50d7aaa6e47b217ee70547fec56b8a9248b2520c3def3a5676",
+    "SOURCE_SANS_LICENSE.md": "56af9b9c6715597e458284a474dc118a50a4150e9d547c70f7b4a33c3e6a9328",
+    "SourceSans3VF-Upright.woff2": "5f16566f7a40d39b339ad26be151fa5a1ab1f0c2574c7a2e619765584a1acbd8",
+    "config.js": "cb117c56c88f96a4ea698127efb71976d9fe359287d985a40e99bff46555b42d",
+    "demo-data.js": "f23b55ae7a248147b09a005e120ed0a9a0ae74b85ae6898a573f876ec7a96017",
+    "design-tokens.css": "65ae4ceed116872be0ae0dd941df729945db2e00e101cfc13510569cc0225f8e",
+    "flow.js": "626b9b42e5c1cf950f650819a16b68a31aa4ad3a202b802d763a63196026ac86",
     "forms.js": "3c24807c8fb015f35f63c3d22e7d2943539b9c29c07a06ba927531ef6d786187",
-    "index.html": "36032acb0f936e627da2f36127785c9637a1a87e86f2d7a3440430300fd79226",
-    "journeys.js": "697b1fc3af93c885a9594a2bee1621d66c738867efdfd228d7b3f400970f2f7d",
+    "icons.js": "d6aa6f67611c1b0c168d8e55e5e7a38daf796d8f198500359de41662e0265e59",
+    "index.html": "4e8f786e265721c7132155cc9109d10a215db1e2b0712a2db6b5675ef4f9a9b3",
+    "journeys.js": "910d8dff7a1af8e9447bcccaf6e4a25fd01e6ecf296aae985a9d256f7b4dd963",
     "pdf-lib.min.js": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
-    "product.js": "9e4df9a76801374bafbd50df99bdfb9cbbbc70ee1784c5cc5b39762b6a4d2b21",
-    "registry.js": "18a7d8e3b42253d44148f8b2e2471a76e67ebda14513f0511b212ef0e0ba0410",
-    "style.css": "a98fbf4173f967825abd9dedde55307d45a94b8509041eb1c36bbdab73f57b39"
+    "product.js": "0bb9172b34147c24f02fd0a6fabfa97b82bb64e3aee680be1b1e2c9ac5a664ac",
+    "registry.js": "8c9c19d6aaf20746552e8ebf780489263118103430ddd9c6aaa2391c355cb0b6",
+    "style.css": "7fc330b0065e9ca73804067739f01c598d3e022e69d585d74057c6efdba4a35c"
   },
   "data_quality": {
     "status": "passed",
@@ -156,5 +163,28 @@
     "blocked_urls": 10,
     "excluded_source_count": 1,
     "policy": "All current URLs checked against dated cache; run monitor-sources to refresh due public URLs."
+  },
+  "design_quality": {
+    "passed": true,
+    "counts": {
+      "screens": 92,
+      "screenshots": 92,
+      "text_pairs": 7860,
+      "targets": 2974,
+      "axe_serious_critical": 0,
+      "axe_other": 36,
+      "axe_incomplete": 56,
+      "contrast": 0,
+      "contrast_unverified": 0,
+      "palette": 0,
+      "target_size": 0,
+      "overflow": 0,
+      "banned": 0,
+      "typography": 0,
+      "css_tokens": 0,
+      "missing_states": 0,
+      "font_failures": 0
+    },
+    "external_requests": 0
   }
 }
