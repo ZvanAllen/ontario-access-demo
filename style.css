@@ -345,3 +345,16 @@ textarea:focus{border-color:var(--ink)}
 
 /* Verification is a compact source link, shown only for unchecked entries. */
 .registry-card .tier-label,.journey-status{display:inline-block;font-size:.78rem;padding:2px 7px;border:1px solid #d8c395;border-radius:4px;background:#fff9ed;color:#634316;line-height:1.4;margin:3px 0 8px}
+
+/* Product navigation and source dates. */
+.skip-link{position:absolute;top:-70px;left:16px;z-index:20;padding:12px 18px;background:var(--sheet);color:var(--ink);border:2px solid var(--carbon);border-radius:6px}
+.skip-link:focus{top:10px}
+.checked-date{display:block;margin:8px 0 14px;font-size:.875rem;line-height:1.5;color:var(--muted)}
+a.checked-date{color:var(--carbon)}
+.change-notice{padding:12px;border-left:3px solid var(--amber);background:var(--amber-soft);font-size:.94rem}
+.report-link{display:inline-block;margin-top:14px;font-size:.875rem;line-height:1.5}
+.about-card{max-width:850px}.about-card h2{margin-top:30px;font-size:1.4rem}.about-card h2:first-child{margin-top:0}
+.status-bar a{font-size:.875rem}
+input:focus-visible{outline:3px solid var(--carbon);outline-offset:3px}
+.journey-select[aria-pressed=true]{border-color:var(--carbon);color:var(--carbon-ink)}
+@media(max-width:700px){.masthead{gap:16px}.brand{font-size:21px}.brand small{max-width:240px;font-size:10px;line-height:1.5}.tabs button{min-height:44px}.registry-controls input,.registry-controls select{min-height:44px}.status-bar{gap:16px}}

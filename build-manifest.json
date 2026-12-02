@@ -1,16 +1,16 @@
 {
-  "format": "ontario-access-demo-v0",
-  "mode": "replay_only",
-  "reviewed_answers": 4,
+  "format": "ontario-access-v1",
+  "mode": "static",
+  "model_calls": 0,
   "registry_rows": 639,
   "verified_rows": 6,
   "files_sha256": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "app.js": "185e97d811c435bb909771247b173c9bc71aa22f3135ff693137ab0647f2434b",
-    "demo-data.js": "354134c93cb78f13f2b0fd1abf169dcb272045181cf7f359a72dac27e28cc954",
-    "index.html": "7da142df6d5b6eeea82bf33343da682aedcb3e32ec5178150e2b44532079dd04",
-    "journeys.js": "7113ea3e88f8e1b92787af5c1e0142c3caede629d5681387510548834dab5165",
-    "registry.js": "f909f4d6b6bfe04803b2f4130dff767256c0f75a39593044886ad9b4c1f73d41",
-    "style.css": "378bcb24bc0a754dd064b76028830c04655aeba6217042887f4ccb6a24e7c481"
+    "demo-data.js": "4afdef49c69cd102ea6b7575163f767d4a39957712379f84f97805fef0bac646",
+    "index.html": "7a0fb90559a8257d9eba00ecb1b6c2cfeff64cbc954bd14c41df95fa603fd2e3",
+    "journeys.js": "e13a3240021f4ff1b96fb2e0fdd51dd16587a724925d3fc893b1d376f2b4107d",
+    "product.js": "9063edb87d4fb482edd476477f32c3d18abbc7fd77ef66ce2a23b2f1b2d04512",
+    "registry.js": "cd9ca422a3ff69380023d38a866d56f235aed22fafa8632f47cf61f211310817",
+    "style.css": "17c69ee9724c60eaff2d46109f1df54cc45a756a8c819c3b1a18f6a1cfe30015"
   }
 }
