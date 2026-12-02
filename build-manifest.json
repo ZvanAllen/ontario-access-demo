@@ -2,15 +2,31 @@
   "format": "ontario-access-v1",
   "mode": "static",
   "model_calls": 0,
-  "registry_rows": 639,
+  "registry_rows": 703,
   "verified_rows": 6,
   "files_sha256": {
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "demo-data.js": "4afdef49c69cd102ea6b7575163f767d4a39957712379f84f97805fef0bac646",
+    "demo-data.js": "d2a010506ffd401d7bd164f296d29359eb5ef33baba459f3c3656b7ce8d95670",
     "index.html": "7a0fb90559a8257d9eba00ecb1b6c2cfeff64cbc954bd14c41df95fa603fd2e3",
     "journeys.js": "e13a3240021f4ff1b96fb2e0fdd51dd16587a724925d3fc893b1d376f2b4107d",
     "product.js": "9063edb87d4fb482edd476477f32c3d18abbc7fd77ef66ce2a23b2f1b2d04512",
-    "registry.js": "cd9ca422a3ff69380023d38a866d56f235aed22fafa8632f47cf61f211310817",
+    "registry.js": "18a7d8e3b42253d44148f8b2e2471a76e67ebda14513f0511b212ef0e0ba0410",
     "style.css": "17c69ee9724c60eaff2d46109f1df54cc45a756a8c819c3b1a18f6a1cfe30015"
+  },
+  "data_quality": {
+    "status": "passed",
+    "coverage_by_level": {
+      "0": 634,
+      "1": 63,
+      "3": 6
+    },
+    "in_scope_by_level": {
+      "0": 39,
+      "1": 63,
+      "3": 6
+    },
+    "captured_sources": 129,
+    "record_mappings": 62,
+    "forms": 29
   }
 }
