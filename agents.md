@@ -13,3 +13,6 @@ The local MCP server exposes `find_custodians`, `get_pathway`, `search_sources` 
 Example: find `The Ottawa Hospital` and `discharge_summaries`, get the returned pathway, cite its sources and date, and link to the navigator for private local completion. Do not fill or send a patient's request through a cloud tool. A host AI service has its own conversation handling; the local website's privacy properties do not extend to that service.
 
 Attribution: OpenDossier contributors, registry snapshot date and data version, CC BY 4.0, https://zackvanallen.com/ontario-access-demo/. Indicate adaptations. Official sources and forms retain their rights.
+
+
+For audited alternatives, use `/api/v1/request-routes.json` or the custodian's `request_routes`. Match the requested record type, then show the recommended route and supported alternatives with each route's own steps, source, date and level. MCP `get_pathway` and `get_request_letter_template` accept optional `record_type_id` and `route_id`; the route must belong to that custodian and scope. A selected route replaces conflicting historical action fields. Only a route with `accepts_letter=true` enables the blank letter tool; forms use the route's exact form IDs and recorded language. If audited routes exist but none apply, do not invent a generic fallback. Personal fields remain on the person's device.

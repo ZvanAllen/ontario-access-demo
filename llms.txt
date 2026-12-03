@@ -19,3 +19,5 @@ Cite the official source URL and last-checked date. Level 0 provides directory l
 ## Licence
 
 Project-authored data: CC BY 4.0, credit OpenDossier contributors and the snapshot date. Official pages, forms and quotations retain their owners’ rights. [Licence](https://zackvanallen.com/ontario-access-demo/api/v1/LICENSE.txt).
+
+- [Request alternatives](https://zackvanallen.com/ontario-access-demo/api/v1/request-routes.json): record-scoped routes with independent sources, dates, levels and accepted tools.
