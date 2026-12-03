@@ -13,21 +13,23 @@
     "SourceSans3VF-Upright.woff2": "5f16566f7a40d39b339ad26be151fa5a1ab1f0c2574c7a2e619765584a1acbd8",
     "agents.md": "96cdd5313f5fa5525db5ccec12894ed2184eee100e531fe39aa099b606462e65",
     "api/v1/LICENSE.txt": "3c76592d0db1f314580548af4c00d190ad10169c9a4f730ff823f7e581856afa",
-    "api/v1/changelog.json": "7f1d0e903b2dade84181c51f80ddaafb708217316546502a3a7c9e3cc5e07573",
-    "api/v1/custodians.json": "5c387d66569bdf1411adf97c890f56ff18a80d377266af02d10aeb3acffcb9a2",
-    "api/v1/forms.json": "1cf230e11952cbb4f9df76610b4804ae20b1185cf2ec20411c6dc499ae22dac6",
-    "api/v1/metadata.json": "023a8263bc9d41a4417d0c3fe5e5137ad4b37b1f0defd3b6fec4152a4068d373",
-    "api/v1/record-types.json": "115bb7d68f15315ebe6bfb1a0a10a2c239d9a36c7155ed342df7dc5a1a2f00e1",
-    "api/v1/schema.json": "40cb90f8ee0962c0fbcf67a1c029be89f294da55629ed253ec40254ad3aee9d6",
+    "api/v1/changelog.json": "2dab4f645342c282fca707173c412845f20bb42b1ec5496eee454654cbd31a63",
+    "api/v1/compatibility.json": "6f14da88c89eaa92176a75242fcde2d89c692185f6249d5043a134a6b92d52b0",
+    "api/v1/custodians.json": "9c9a3b0fb5f8537dd481de6951e9b9403c43a98605538b06de60f95e0cf55173",
+    "api/v1/forms.json": "4f709758e197bec57e1a6c917b45bb3ec36650b7d8938d34132c3bf0b338b1f7",
+    "api/v1/metadata.json": "3f7d173a255865dacd3e2301daa0067907e334f83f71e25a036fee66abac4d65",
+    "api/v1/record-types.json": "07e2c16e34714fad245763903d2921f97693c0f4320d60f16511b7b659a71db8",
+    "api/v1/schema.json": "69875cbda7a4527bf9424e7f549b5b34b7f8ff6ed7828722d7479a73b1942c31",
+    "compatibility.js": "e6e71b8630dbbac219a26012c3c577f4f70c9efa33d1d6398d1d43bf364ed8da",
     "config.js": "cb117c56c88f96a4ea698127efb71976d9fe359287d985a40e99bff46555b42d",
-    "demo-data.js": "3053b5bc3907bc636a86ba841adce28019e9ca57e51c26dd54c016504aac9cbe",
+    "demo-data.js": "7cac9f54a3d79742c368b1da7b9a3de9f7e397699c41fa9f7d87e984854dff81",
     "design-tokens.css": "65ae4ceed116872be0ae0dd941df729945db2e00e101cfc13510569cc0225f8e",
-    "flow.js": "6be15bdb21e745185d86208a334d42a9a22b60f121a547d6077ce4dacbb0c202",
+    "flow.js": "aca7ff5f149f029b8c9aa417dd33f9fe0274ba37010b000b17f5aa6bb7ea9a7e",
     "forms.js": "3c24807c8fb015f35f63c3d22e7d2943539b9c29c07a06ba927531ef6d786187",
     "icons.js": "d6aa6f67611c1b0c168d8e55e5e7a38daf796d8f198500359de41662e0265e59",
     "inbox.html": "5e92d51e702277d9e38169761a371430b887751da2600e2732dcddf77e9be988",
-    "index.html": "37678134743e5830c1ca872d5aab0be001f58a651e0fd85f0c5e2093c89aa344",
-    "journeys.js": "d4d7c0a9bef10bfbab2d3e0cca0dc9632aa72f67e88dedbdac364f6f1144bca3",
+    "index.html": "82608310207f2872b05ba28433a6dcd28c47531b810a53a3d4fda181f6060db5",
+    "journeys.js": "6a5e4ce9caa46755506c67171d57b8c965376a72ae6ced5ff727ce111e86a39f",
     "letter_pdf.js": "f95bc9443b0625db12fb1636aa6a8cf08cc53ea47b2f95fa16d2087b6492cc87",
     "lifecycle-guidance.js": "564113b432ffeaf867128e36fec78e091313ba8d972d359a5b6ef97e01bb57e1",
     "lifecycle.css": "5e0e206167b19b2d55afd466f549c4d5cb47b425e5898943a5b658cd0b464800",
@@ -38,11 +40,11 @@
     "product.js": "4e7b7ccf0b361f82f80d5c3a2ee66d38032a0cc137d4ec952f489b5a7dcef304",
     "registry.js": "62c78c61477de81bcbf0ee1f00272631b34272f57bfed06916a21a7fcc4a02c4",
     "settings.js": "755cbfbaf1ddfa1dac9413b4531fbccb642719211f1f727779990be31a6ec7e5",
-    "style.css": "e3a3a2f68ed1f8b33ccd01eb8fb4c78e22e46c04d18f0815642a9900ea6b7950",
-    "widget/index.html": "bfe562d133daabd27adebdb66b3aedbdc2066420bd37a0b6a9898c394b4c7e87",
-    "widget/widget-data.js": "c0a1de3cacd9cfcc712fc3a938f797b24243ec329122c485d512748b3f9b8655",
-    "widget/widget.css": "b36dcde87d8d3bdedabc753be0aa3c937eba34d4d0f7e137dcdc4616659f5837",
-    "widget/widget.js": "448e0f40490bd422180ce1dbbd07a7f766e8ca942d731cdf996bd129e5cff1e2"
+    "style.css": "3a479236239321c4c6178e599fadeec7e9c3ef6a992983bb97049bdae6d83195",
+    "widget/index.html": "2dda21da9fe06ccfb2a8d0531e1fe5c5c4240d7bd6bf5665f50a06d96d1d79b6",
+    "widget/widget-data.js": "02540cea15fb75e3d20a655cf23b3cdc35029c43520a984ace8cd55ce843b6dd",
+    "widget/widget.css": "c5f6f5cd4d1b4258cb670b20a2180cf6df62dd07bda6c1f9b0938744c24ef2bf",
+    "widget/widget.js": "82f68be446a9aa3eaa855edbead425ef6f8edbed5224d580e18d6e22c6eda795"
   },
   "inbox": {
     "version": 1,
@@ -186,7 +188,7 @@
       "3": 6
     },
     "captured_sources": 129,
-    "record_mappings": 87,
+    "record_mappings": 88,
     "forms": 29
   },
   "natural_language": {
@@ -209,8 +211,8 @@
     "unsafe_confident_choices": 0,
     "fixture_sha256": "15a17ac1926921c56c96a312e027486d16ffcb448392206c7fc30a1edac2c24d",
     "existing_guided_questions": {
-      "correct": 752,
-      "total": 752,
+      "correct": 760,
+      "total": 760,
       "rate": 1,
       "failures": [],
       "scope": "Record and place only; the original supplied routing intents and route evaluation remain separate."
@@ -221,8 +223,8 @@
   },
   "question_suite": {
     "passed": true,
-    "question_count": 752,
-    "scenario_count": 94,
+    "question_count": 760,
+    "scenario_count": 95,
     "thresholds": {
       "custodian": 0.95,
       "route": 0.95,
@@ -230,8 +232,8 @@
     },
     "metrics": {
       "custodian": {
-        "correct": 752,
-        "total": 752,
+        "correct": 760,
+        "total": 760,
         "rate": 1
       },
       "route": {
@@ -245,25 +247,30 @@
         "rate": 1
       },
       "record_type_fixture_consistency": {
-        "correct": 752,
-        "total": 752,
+        "correct": 760,
+        "total": 760,
         "rate": 1
       },
       "letter_boundary": {
-        "correct": 752,
-        "total": 752,
+        "correct": 760,
+        "total": 760,
+        "rate": 1
+      },
+      "early_incompatible_prevention": {
+        "correct": 8,
+        "total": 8,
         "rate": 1
       },
       "all_checks": {
-        "correct": 752,
-        "total": 752,
+        "correct": 760,
+        "total": 760,
         "rate": 1
       }
     },
     "scenario_metrics": {
       "custodian": {
-        "correct": 94,
-        "total": 94,
+        "correct": 95,
+        "total": 95,
         "rate": 1
       },
       "route": {
@@ -277,18 +284,23 @@
         "rate": 1
       },
       "record_type_fixture_consistency": {
-        "correct": 94,
-        "total": 94,
+        "correct": 95,
+        "total": 95,
         "rate": 1
       },
       "letter_boundary": {
-        "correct": 94,
-        "total": 94,
+        "correct": 95,
+        "total": 95,
+        "rate": 1
+      },
+      "early_incompatible_prevention": {
+        "correct": 1,
+        "total": 1,
         "rate": 1
       },
       "all_checks": {
-        "correct": 94,
-        "total": 94,
+        "correct": 95,
+        "total": 95,
         "rate": 1
       }
     },
@@ -304,9 +316,9 @@
     "ui_regression": {
       "executed": true,
       "passed": true,
-      "checks": 81
+      "checks": 97
     },
-    "fixture_sha256": "46a7b93841cb7e8570f36476d6e9c6c32c582db75ad53567dd727dac77803954",
+    "fixture_sha256": "f2531014c85108aea8edddeb4fdbb72e6c9ad01762fee8795a359de08ce028db",
     "fixture_generated_on": "2026-12-02",
     "model_calls": 0,
     "network_calls": 0,
@@ -356,8 +368,8 @@
     "counts": {
       "screens": 164,
       "screenshots": 164,
-      "text_pairs": 11224,
-      "targets": 5196,
+      "text_pairs": 11272,
+      "targets": 5202,
       "axe_serious_critical": 0,
       "axe_other": 0,
       "axe_incomplete": 102,

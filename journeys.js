@@ -27,7 +27,7 @@ const journeys=[
  {id:'chronic',title:pair('Prepare for a specialist visit','Préparer une visite chez un spécialiste'),desc:pair('Gather hospital, laboratory and imaging records from several places.','Rassembler les dossiers de l’hôpital, du laboratoire et de la clinique d’imagerie.')},
  {id:'montfort',title:pair('Care at Montfort · en français','Des soins à Montfort · en français'),desc:pair('Follow a French-language route to hospital records.','Suivre une démarche en français pour obtenir les dossiers de l’hôpital.')}
 ];
-let data, selected=null, choices={}, plan=[], personal={}, questionStatus='', built=false;
+let data, compatibilityRegistry=null, blockedPlans=[], selected=null, choices={}, plan=[], personal={}, questionStatus='', built=false;
 const fields=[['name',pair('Name','Nom')],['dob',pair('Date of birth','Date de naissance')],['healthcard',pair('Health card number (only if required)','Numéro de carte Santé (seulement si exigé)')],['from',pair('Care dates: from','Dates des soins : début')],['to',pair('Care dates: to','Dates des soins : fin')],['contact',pair('Reply contact','Coordonnées pour la réponse')]];
 function el(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;}
 function add(parent,tag,value,cls){const n=el(tag,value,cls);parent.append(n);return n;}
@@ -53,23 +53,24 @@ function renderGuide(){const box=$('journey-guide');box.replaceChildren();box.hi
  }
  button(box,pick(text.build),'journey-build',()=>{buildPlan();renderResults();$('journey-results').focus();},'primary');
 }
-function buildPlan(){plan=[];personal={};built=true;const push=(id,records)=>{if(data.custodians[id])plan.push({id,records});};
+function buildPlan(){plan=[];blockedPlans=[];personal={};built=true;const push=(id,records)=>{if(!data.custodians[id])return;const allowed=[];for(const record of records){const check=window.NavigatorCompatibility.classify(compatibilityRegistry,id,record);if(check.status==='unsupported')blockedPlans.push({id,record,...check});else allowed.push(record);}if(allowed.length)plan.push({id,records:allowed});};
  if(selected==='chronic'){
   push(choices.hospital,['specialist_consults','lab_results','diagnostic_imaging']);
   if(choices.lab==='both'){push('lifelabs',['lab_results']);push('dynacare',['lab_results']);}else push(choices.lab,['lab_results']);
   push(choices.imaging,['diagnostic_imaging']);
  }else{const records=[selected==='montfort'?choices.encounter:'discharge_summaries'];if(['both','labs'].includes(choices.tests))records.push('lab_results');if(['both','images'].includes(choices.tests))records.push('diagnostic_imaging');push(selected==='montfort'?'montfort':'ottawa-hospital',records);}
 }
-function letter(item){const card=data.custodians[item.id];const values={recipient:pick(card.recipient),organization:name(card),records:recordNames(item).map(x=>'• '+x).join('\n')};
+function permitted(item){return Boolean(compatibilityRegistry&&window.NavigatorCompatibility)&&item.records.every(record=>window.NavigatorCompatibility.classify(compatibilityRegistry,item.id,record).status!=='unsupported');}
+function letter(item){if(!permitted(item))throw Error('incompatible_record_place');const card=data.custodians[item.id];const values={recipient:pick(card.recipient),organization:name(card),records:recordNames(item).map(x=>'• '+x).join('\n')};
  fields.forEach(([id,label])=>{values[id]=(personal[id]||'').trim()||'['+pick(label)+']';});
  const body=pick(data.letter_template).replace(/\{(\w+)\}/g,(_,key)=>values[key]||'');
  return [pick(text.draft),pick(pair('This is general information, not legal advice.','Ces renseignements sont généraux et ne constituent pas un avis juridique.')),'',body,'',...card.sources, data.letter_source].join('\n');
 }
 function updateLetters(){for(const item of plan){const node=$('letter-'+item.id);if(node)node.textContent=letter(item);}}
 function clearPersonal(){personal={};for(const [id]of fields){if($('local-'+id))$('local-'+id).value='';}updateLetters();$('journey-print').replaceChildren();document.body.classList.remove('printing-letter');}
-function download(item){const blob=new Blob([letter(item)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='records-request-'+item.id+'-'+lang()+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function print(item){$('journey-print').replaceChildren(el('pre',letter(item)));document.body.classList.add('printing-letter');try{window.print();}finally{document.body.classList.remove('printing-letter');$('journey-print').replaceChildren();}}
-function renderResults(){const box=$('journey-results');box.replaceChildren();box.hidden=!built;if(!plan.length){if(built)add(box,'p',pick(text.none));return;}
+function download(item){if(!permitted(item))return;const blob=new Blob([letter(item)],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='records-request-'+item.id+'-'+lang()+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function print(item){if(!permitted(item))return;$('journey-print').replaceChildren(el('pre',letter(item)));document.body.classList.add('printing-letter');try{window.print();}finally{document.body.classList.remove('printing-letter');$('journey-print').replaceChildren();}}
+function renderResults(){const box=$('journey-results');box.replaceChildren();box.hidden=!built;plan=plan.filter(permitted);for(const item of blockedPlans){const note=add(box,'div',undefined,'notice');add(note,'p',name(data.custodians[item.id])+': '+pick(item.reason));for(const id of item.suggestions.slice(0,3)){const row=compatibilityRegistry.records.find(r=>r.custodian_id===id);if(row)button(note,row['name_'+lang()]||row.name_en,'journey-suggest-'+id,()=>window.NavigatorFlow?.startIntent({record_type:item.record,custodian_id:id,period:'unsure',for_whom:'self'}));}}if(!plan.length){if(built)add(box,'p',pick(text.none));return;}
  add(box,'h2',pick(text.checklist));add(box,'p',pick(pair('Ask the receiving clinician which records to bring from each location.','Demandez au professionnel qui vous recevra quels documents apporter de chaque lieu de soins.')),'muted');
  const list=add(box,'div',undefined,'journey-checklist');
  for(const item of plan){const card=data.custodians[item.id],entry=add(list,'article',undefined,'card checklist-item');add(entry,'h3',name(card));status(entry,card);if(usable(card)){const ul=add(entry,'ul');recordNames(item).forEach(r=>add(ul,'li',r));add(entry,'p',pick(text.uncertain)+': '+pick(card.uncertainty),'small');}links(entry,card);}
@@ -96,6 +97,6 @@ function render(){if(!data)return;$('tab-journeys').textContent=pick(text.tab);$
 window.addEventListener('pagehide',()=>{clearPersonal();if($('journey-question-input'))$('journey-question-input').value='';});
 window.addEventListener('pageshow',event=>{if(event.persisted)clearPersonal();});
 $('language').addEventListener('change',()=>{questionStatus='';render();});
-const ready=(async()=>{try{data=window.NAV_STATIC?window.NAV_STATIC.journeys:await(await fetch('/api/journeys',{cache:'no-store'})).json();if(!data||data.model_calls!==0)throw Error('invalid_bundle');render();}catch{$('journey-intro').textContent=pick(text.unavailable);}})();
+const ready=(async()=>{try{if(window.NAV_STATIC){data=window.NAV_STATIC.journeys;compatibilityRegistry=window.NAV_STATIC.registry;}else{const responses=await Promise.all([fetch('/api/journeys',{cache:'no-store'}),fetch('/api/registry',{cache:'no-store'})]);data=await responses[0].json();compatibilityRegistry=await responses[1].json();}if(!compatibilityRegistry?.records||!window.NavigatorCompatibility||!data||data.model_calls!==0)throw Error('invalid_bundle');render();}catch{$('journey-intro').textContent=pick(text.unavailable);}})();
 window.NavigatorJourneys={ready,screen};
 })();
