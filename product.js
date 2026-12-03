@@ -63,6 +63,7 @@ function translate(){
  'privacy-links':['Opening an official source or portal takes you to another organization’s website, where its privacy policy applies. Personal fields from this page are not added to those links.','Ouvrir une source officielle ou un portail vous mène au site d’un autre organisme, où sa politique de confidentialité s’applique. Les champs personnels de cette page ne sont pas ajoutés à ces liens.'],
  'privacy-reports':['Report a problem opens a public GitHub issue form. The link includes only the page or entry identifier and a standard message. Anything you choose to post there may be public. Describe the incorrect link or public detail; do not include personal names, health details, completed forms or screenshots containing personal information.','Signaler un problème ouvre un formulaire public sur GitHub. Le lien contient seulement l’identifiant de la page ou de l’entrée et un message standard. Tout ce que vous choisissez d’y publier peut être public. Décrivez le lien ou le renseignement public à corriger; n’ajoutez aucun nom personnel, renseignement de santé, formulaire rempli ou capture d’écran contenant des renseignements personnels.'],
  'privacy-report':['Report a website privacy problem','Signaler un problème de confidentialité du site'],
+ 'about-data-quality':['See data quality and coverage','Voir la qualité et la couverture des données'],
  'about-quality-title':['How we keep details current','Comment nous tenons les renseignements à jour'],
  'about-quality':['Entries link to official sources and show the date of their last check. A team confirmation has its own date. Entries without checked access details provide directory links. Report a broken link or an incorrect detail so it can be reviewed.','Les entrées renvoient aux sources officielles et indiquent la date de la dernière vérification. Une confirmation de l’équipe porte sa propre date. Les entrées sans modalités d’accès vérifiées fournissent les liens du répertoire. Signalez un lien brisé ou un détail incorrect pour qu’il soit examiné.'],
  'about-legal':['This is general information, not legal advice.','Ces renseignements sont généraux et ne constituent pas un avis juridique.'],
@@ -72,7 +73,7 @@ function translate(){
  'about-contact':['A project contact method will be added here. For a website or directory issue, use Report a problem.','Un moyen de joindre le projet sera ajouté ici. Pour un problème du site ou du répertoire, utilisez Signaler un problème.'],
  'about-report':['Report a problem','Signaler un problème'],'report-problem':['Report a problem','Signaler un problème']};
  for(const[id,values]of Object.entries(copy))$(id).textContent=choose(...values).replaceAll('__PRODUCT_NAME__',brand);
- $('about-report').href=issueUrl('about');$('privacy-report').href=issueUrl('privacy');$('report-problem').href=issueUrl(current);
+ $('about-data-quality').href='./data-quality.html#'+language();$('about-report').href=issueUrl('about');$('privacy-report').href=issueUrl('privacy');$('report-problem').href=issueUrl(current);
 }
 for(const id of ['flow','journeys','registry','requests','settings','about','privacy'])$('tab-'+id).addEventListener('click',()=>view(id));
 $('about-privacy-link').addEventListener('click',()=>{view('privacy');$('privacy-title').focus();});

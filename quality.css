@@ -1,0 +1,10 @@
+#quality-content { display: grid; gap: var(--space-5); }
+#quality-content .quality-table { width: 100%; border-collapse: collapse; }
+#quality-content th, #quality-content td { text-align: start; padding: var(--space-2); border-bottom: 1px solid var(--divider); overflow-wrap: anywhere; }
+#quality-content th { font-weight: var(--font-weight-label); }
+#quality-content h2 { margin-top: 0; }
+#quality-content .quality-scroll { overflow-x: auto; }
+#quality-home { margin: var(--space-5) 0; }
+#quality-language { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+#main > #quality-content, #main > .view-heading { max-width: 560px; margin-inline: auto; }
+#quality-report { display: inline-flex; align-items: center; min-height: 44px; margin-block: var(--space-5); }
