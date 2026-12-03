@@ -3,7 +3,7 @@
 'use strict';
 const $=id=>document.getElementById(id),lang=()=>document.documentElement.lang==='fr'?'fr':'en';
 const number=value=>window.NavigatorLocale?.number(value,lang())||String(value);
-const display=value=>window.NavigatorLocale?.textDates(value,lang())||value;
+const display=value=>{const shown=window.NavigatorProduct.readable(value);return window.NavigatorLocale?.textDates(shown,lang())||shown;};
 const text=(en,fr)=>lang()==='fr'?fr:en;
 let bundle=null,limit=48;
 function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;}
@@ -50,7 +50,7 @@ function renderCards(){
 }
 function translate(){const copy={
  'registry-title':['Find who holds your records.','Trouvez qui détient vos dossiers.'],'registry-kicker':['OTTAWA · ONTARIO DIRECTORY','OTTAWA · RÉPERTOIRE ONTARIEN'],
- 'registry-intro':['Find a facility and open its official records-access sources.','Trouvez un établissement et ses sources officielles sur l’accès aux dossiers.'],
+ 'registry-intro':['Find a place. Read its own guide to getting records.','Trouvez un lieu de soins. Lisez son guide pour obtenir vos dossiers.'],
  'registry-search-label':['Facility or city','Établissement ou ville'],'registry-region-label':['Area','Région'],'registry-tier-label':['Information available','Renseignements disponibles'],
  'region-ottawa':['Ottawa area','Région d’Ottawa'],'region-all':['All Ontario','Tout l’Ontario'],
  'tier-all':['All entries','Toutes les entrées'],'tier-verified':['Access details','Modalités d’accès'],'tier-directory':['Directory links','Liens du répertoire'],'registry-more':['Show more','Afficher plus']};
