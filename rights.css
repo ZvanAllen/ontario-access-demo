@@ -1,0 +1,18 @@
+.rights-claims section { margin-block: var(--space-5); }
+.rights-source { color: var(--ink-muted); font-size: var(--font-size-small); }
+.rights-source .source-link { display: block; }
+.rights-fields, .rights-options { display: grid; gap: var(--space-4); }
+.rights-fields label { display: block; margin-bottom: var(--space-2); }
+.rights-fields input[type="checkbox"] { min-width: 44px; min-height: 44px; width: 44px; }
+.rights-related { margin-block: var(--space-6); }
+.rights-options { margin-top: var(--space-4); }
+.rights-holder { font-weight: var(--font-weight-label); }
+.rights-whom { border: 0; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-3); min-width: 0; }
+.rights-whom legend { margin-bottom: var(--space-3); }
+#rights-title { scroll-margin-top: 120px; }
+#rights-print { display: none; }
+@media print {
+ body.printing-rights > :not(#rights-print) { display: none !important; }
+ body.printing-rights #rights-print { display: block; }
+ #rights-print pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-sans); font-size: var(--font-size-small); color: var(--ink); background: var(--ground); }
+}

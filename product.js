@@ -6,7 +6,17 @@ const choose=(en,fr)=>language()==='fr'?fr:en;
 const brand=window.OpenDossierConfig.name;
 let current='flow';
 function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;}
-function sourceLink(url,label){try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)return null;const a=node('a',label,'source-link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a;}catch{return null;}}
+function sourceLink(url,label,context=''){
+ try{
+  const u=new URL(url);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)return null;
+  const a=node('a',label||u.hostname,'source-link');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';
+  const title=typeof context==='object'?(context?.[language()]||context?.en||''):context;
+  // Source URLs are public registry data. Retain the page path so different
+  // destinations remain distinct in a screen reader's list of links.
+  let page=u.hostname+u.pathname+u.search+u.hash;try{page=decodeURI(page);}catch{/* Retain a malformed public URL's escaped spelling. */}
+  a.setAttribute('aria-label',[label||u.hostname,title,page].filter(Boolean).join(' — '));return a;
+ }catch{return null;}
+}
 function issueUrl(id='page'){
  const safeId=typeof id==='string'&&/^[a-z0-9-]{1,100}$/.test(id)?id:'page';
  const title=brand+': '+safeId;
@@ -23,17 +33,17 @@ function addReviewStatus(parent,entry,links){
  const changed=flagged&&entry.source_changed===true;
  const reviewDue=flagged||Boolean(stale);
  const label=choose('Last checked ','Dernière vérification : ')+(checked?(window.NavigatorLocale?.date(checked,language())||checked):choose('not recorded','date non indiquée'));
- const a=sourceLink((links||entry.source_urls||entry.sources||[])[0],label)||node('span',label);
+ const a=sourceLink((links||entry.source_urls||entry.sources||[])[0],label,entry['name_'+language()]||entry.name_en||entry.name||'')||node('span',label);
  a.className='checked-date';parent.append(a);
  if(confirmed&&level===3&&!reviewDue){const badge=node('span',choose('Confirmed by our team ','Confirmé par notre équipe le ')+(window.NavigatorLocale?.date(confirmed,language())||confirmed),'confirmed-badge');parent.append(badge);}
  if(reviewDue){const name=typeof entry.name==='object'?entry.name[language()]||entry.name.en:entry['name_'+language()]||entry.name_en||choose('the organization','l’organisme');const notice=changed?choose('This page has changed since we last checked. Confirm details with ','Cette page a changé depuis notre dernière vérification. Confirmez les détails auprès de '):choose('This information is due for review. Confirm details with ','Ces renseignements doivent être vérifiés de nouveau. Confirmez les détails auprès de ');parent.append(node('p',notice+name+'.','change-notice'));}
 }
-function view(name){if(!['flow','journeys','registry','requests','settings','about','privacy'].includes(name))return;current=name;if(name!=='requests')window.NavigatorLifecycle?.clearPrivate();if(name==='requests'){if(window.NavigatorHub)window.NavigatorHub.render();else window.NavigatorLifecycle?.render();}if(name==='settings')window.NavigatorSettings?.render();if(name!=='flow')window.NavigatorNatural?.clear();document.body.classList.remove('flow-home');document.body.classList.remove('flow-question');if(name==='flow'&&window.NavigatorFlow?.isQuestion?.())document.body.classList.add('flow-question');if(name==='flow'&&window.NavigatorFlow?.isHome?.())document.body.classList.add('flow-home');for(const id of ['flow','journeys','registry','requests','settings','about','privacy']){const selected=id===name;$('view-'+id).hidden=!selected;$('tab-'+id).className=selected?'active':'';if(selected)$('tab-'+id).setAttribute('aria-current','page');else $('tab-'+id).removeAttribute('aria-current');}$('report-problem').href=issueUrl(name);}
+function view(name){if(!['flow','journeys','registry','requests','settings','about','privacy','rights'].includes(name))return;current=name;if(name!=='rights')window.NavigatorRights?.clearPrivate();if(name==='rights')window.NavigatorRights?.render();if(name!=='requests')window.NavigatorLifecycle?.clearPrivate();if(name==='requests'){if(window.NavigatorHub)window.NavigatorHub.render();else window.NavigatorLifecycle?.render();}if(name==='settings')window.NavigatorSettings?.render();if(name!=='flow')window.NavigatorNatural?.clear();document.body.classList.remove('flow-home');document.body.classList.remove('flow-question');if(name==='flow'&&window.NavigatorFlow?.isQuestion?.())document.body.classList.add('flow-question');if(name==='flow'&&window.NavigatorFlow?.isHome?.())document.body.classList.add('flow-home');for(const id of ['flow','journeys','registry','requests','settings','about','privacy','rights']){const selected=id===name;$('view-'+id).hidden=!selected;$('tab-'+id).className=selected?'active':'';if(selected)$('tab-'+id).setAttribute('aria-current','page');else $('tab-'+id).removeAttribute('aria-current');}$('report-problem').href=issueUrl(name);}
 function translate(){
  const other=language()==='fr'?'en':'fr';$('language').textContent=other==='fr'?'Français':'English';$('language').href='#'+other;$('language').setAttribute('lang',other);$('language').setAttribute('hreflang',other);$('main-navigation').setAttribute('aria-label',choose('Main navigation','Navigation principale'));document.title=brand+choose(' · Get your health records',' · Obtenez votre dossier de santé');$('brand-name').textContent=brand;$('footer-brand').textContent=brand+' · EN / FR';$('brand-home').setAttribute('aria-label',brand+choose(' home',' — accueil'));document.body.classList.remove('flow-home');if(current==='flow'&&window.NavigatorFlow?.isHome?.())document.body.classList.add('flow-home');
  const copy={
  'skip-link':['Skip to content','Aller au contenu'],'brand-sub':['FIND AND REQUEST HEALTH RECORDS','TROUVER ET DEMANDER DES DOSSIERS DE SANTÉ'],
- 'header-records':['My records','Mes dossiers'],'tab-requests':['My records','Mes dossiers'],'tab-settings':['Settings','Réglages'],'tab-flow':['Get records','Obtenir des dossiers'],'tab-journeys':['Examples','Exemples'],'tab-registry':['Directory','Répertoire'],'tab-about':['About','À propos'],'tab-privacy':['Privacy','Confidentialité'],
+ 'header-records':['My records','Mes dossiers'],'tab-requests':['My records','Mes dossiers'],'tab-settings':['Settings','Réglages'],'tab-flow':['Get records','Obtenir des dossiers'],'tab-journeys':['Examples','Exemples'],'tab-registry':['Directory','Répertoire'],'tab-rights':['Your rights','Vos droits'],'about-rights-link':['Know your rights','Connaître vos droits'],'tab-about':['About','À propos'],'tab-privacy':['Privacy','Confidentialité'],
  'journey-kicker':['EXAMPLES','EXEMPLES'],'about-title':['About __PRODUCT_NAME__','À propos du projet __PRODUCT_NAME__'],
  'about-purpose-title':['Find and request your records','Trouver et demander vos dossiers'],
  'about-purpose':['__PRODUCT_NAME__ helps you get your health records in Ottawa. Choose the records you need, find the right place and prepare a request to send.','__PRODUCT_NAME__ vous aide à obtenir votre dossier de santé à Ottawa. Choisissez vos documents, trouvez à qui les demander et préparez une demande prête à envoyer.'],
@@ -80,8 +90,9 @@ function translate(){
  if($('about-feedback'))$('about-feedback').href='./feedback/index.html#lang='+language();
  $('about-data-quality').href='./data-quality.html#'+language();$('about-report').href=issueUrl('about');$('privacy-report').href=issueUrl('privacy');$('report-problem').href=issueUrl(current);
 }
-for(const id of ['flow','journeys','registry','requests','settings','about','privacy'])$('tab-'+id).addEventListener('click',()=>view(id));
+for(const id of ['flow','journeys','registry','requests','settings','about','privacy','rights'])$('tab-'+id).addEventListener('click',()=>view(id));
 $ ('header-records').addEventListener('click',()=>{view('requests');$('hub-title')?.focus();});
+$('about-rights-link').addEventListener('click',()=>window.NavigatorRights?.open('access'));
 $('about-privacy-link').addEventListener('click',()=>{view('privacy');$('privacy-title').focus();});
 function setLanguage(value){document.documentElement.lang=value==='fr'?'fr':'en';window.history?.replaceState(null,'','#'+language());translate();$('language').dispatchEvent(new Event('change'));}
 $('language').addEventListener('click',event=>{event.preventDefault();setLanguage(language()==='fr'?'en':'fr');});
@@ -90,7 +101,7 @@ document.documentElement.lang=/^#(?:fr$|records-fr$|lang=fr(?:&|$)|requests\/[a-
 if(window.matchMedia){const desktop=window.matchMedia('(min-width: 960px)'),nav=$('main-navigation'),footer=nav.nextElementSibling;const placeNavigation=()=>{if(desktop.matches)$('masthead').insertBefore(nav,$('language').parentElement);else footer.before(nav);};desktop.addEventListener('change',placeNavigation);placeNavigation();}
 $('brand-home').addEventListener('click',event=>{event.preventDefault();window.NavigatorFlow?.reset();view('flow');});
 function icon(name){const source=window.OpenDossierIcons?.[name];if(!source||typeof DOMParser==='undefined')return null;const svg=new DOMParser().parseFromString(source,'image/svg+xml').documentElement;if(svg.localName!=='svg')return null;const n=document.importNode(svg,true);n.setAttribute('aria-hidden','true');n.setAttribute('focusable','false');n.setAttribute('class','record-icon');return n;}
-window.NavigatorProduct={view,translate,setLanguage,issueUrl,addReviewStatus,addProblemLink,icon};
+window.NavigatorProduct={view,translate,setLanguage,issueUrl,sourceLink,addReviewStatus,addProblemLink,icon};
 window.addEventListener('hashchange',()=>{if(/^#records-(en|fr)$/.test(window.location.hash)){document.documentElement.lang=window.location.hash.endsWith('fr')?'fr':'en';translate();$('language').dispatchEvent(new Event('change'));view('requests');}});
 translate();view('flow');
 })();

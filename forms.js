@@ -3,6 +3,24 @@
 'use strict';
 let bundle=root.NAV_STATIC?.forms||{forms:[],templates:{}};
 const ready=root.NAV_STATIC?Promise.resolve():fetch('/api/forms',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('forms_unavailable');return r.json();}).then(v=>{bundle=v;}).catch(()=>{});
+let templateLoading=null;
+async function templateBytes(id){
+ if(!/^[a-f0-9]{64}$/.test(id))throw Error('form_template_invalid');
+ if(Object.prototype.hasOwnProperty.call(bundle.templates||{},id))return bundle.templates[id];
+ if(bundle.templates_asset!=='./form-templates.js'||!root.document||!root.crypto?.subtle)throw Error('form_template_unavailable');
+ if(!templateLoading)templateLoading=new Promise((resolve,reject)=>{
+  const script=root.document.createElement('script');script.src='./form-templates.js';script.async=true;
+  script.onload=()=>{script.remove();resolve();};script.onerror=()=>{script.remove();templateLoading=null;reject(Error('form_template_unavailable'));};
+  root.document.head.appendChild(script);
+ });
+ await templateLoading;
+ const encoded=Object.prototype.hasOwnProperty.call(root.NavigatorFormTemplates||{},id)?root.NavigatorFormTemplates[id]:null;
+ if(typeof encoded!=='string')throw Error('form_template_unavailable');
+ const bytes=Uint8Array.from(root.atob(encoded),c=>c.charCodeAt(0));
+ const actual=Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ if(actual!==id)throw Error('form_template_hash_mismatch');
+ return bytes;
+}
 function availableFor(cid,language){return(bundle.forms||[]).filter(f=>f.custodian_id===cid&&f.client_fill_ready==='true'&&(f.language===language||f.language==='bilingual'));}
 function stringValue(v){return typeof v==='string'?v:'';}
 function wrap(value,width,font,size){const words=value.replace(/\s+/g,' ').trim().split(' '),lines=[];let line='';for(const word of words){if(font.widthOfTextAtSize(word,size)>width)throw Error('form_value_too_long');if(font.widthOfTextAtSize((line+' '+word).trim(),size)>width){lines.push(line);line=word;}else line=(line+' '+word).trim();}if(line)lines.push(line);return lines;}
@@ -42,7 +60,7 @@ async function createPDF(formId,values={}){
   const spec=(bundle.forms||[]).find(f=>f.form_id===formId&&f.client_fill_ready==='true');
   if(!spec||!root.PDFLib)throw Error('form_unavailable');
   const language=values.language==='fr'?'fr':values.language==='en'?'en':root.document?.documentElement?.lang==='fr'?'fr':'en';
-  const lib=root.PDFLib,pdf=await lib.PDFDocument.load(bundle.templates[spec.template_id],{updateMetadata:false});
+  const lib=root.PDFLib,pdf=await lib.PDFDocument.load(await templateBytes(spec.template_id),{updateMetadata:false});
   const form=pdf.getForm();if(form.hasXFA())throw Error('form_unavailable');
   stripAutomaticActions(pdf,lib);
   const font=await pdf.embedFont(lib.StandardFonts.Helvetica);

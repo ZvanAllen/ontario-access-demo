@@ -50,3 +50,30 @@ html:has(.flow-question){scroll-padding-bottom:calc(var(--space-6) * 3)}
 h1[tabindex]:focus-visible,h2[tabindex]:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
 
 .hub-plans>button{margin-block-start:var(--space-3);margin-inline-end:var(--space-2)}
+
+/* Reserve the home controls while the registry loads, keeping navigation below them. */
+#flow-controls:empty{min-height:520px}
+@media(min-width:960px){#view-flow>.flow-form,#view-flow>#flow-status,#view-flow>#flow-results,#view-flow>#flow-editor{width:calc(100% - 2 * var(--space-5));max-width:560px}}
+@media print{
+ @page{size:letter;margin:calc(var(--space-6) * 2)}
+ body.printing-plan{background:var(--ground);color:var(--ink)}
+ body.printing-plan .masthead,body.printing-plan .tabs,body.printing-plan .status-bar,body.printing-plan .skip-link,
+ body.printing-plan #flow-heading,body.printing-plan #flow-controls,body.printing-plan #flow-editor,
+ body.printing-plan #flow-status,body.printing-plan button,body.printing-plan .save-plan-offer{display:none!important}
+ body.printing-plan .shell,body.printing-plan main,body.printing-plan #view-flow,body.printing-plan #flow-results{max-width:none;width:100%;padding:0;margin:0}
+ body.printing-plan .plan-header,body.printing-plan .plan-facts,body.printing-plan .plan-fact,body.printing-plan .plan-unknown,
+ body.printing-plan .plan-header *{background:var(--ground);color:var(--ink)}
+ body.printing-plan .plan-header{border:1px solid var(--border)}
+ body.printing-plan h1,body.printing-plan h2,body.printing-plan h3{break-after:avoid}
+ body.printing-plan li,body.printing-plan .plan-fact{break-inside:avoid}
+ body.printing-plan a[href^="http"]::after{content:" (" attr(href) ")";font-size:var(--font-size-small);overflow-wrap:anywhere}
+ body.printing-plan a{color:var(--ink);text-decoration:underline}
+ body.printing-plan .step-action{display:block;min-height:0;padding:var(--space-2);border:0;text-align:left}
+ body.printing-plan .source-link{display:block;min-height:0;padding:0}
+ body.printing-plan a[href^="http"]::after{display:block;font-weight:var(--font-weight-body)}
+ body.printing-plan .what-if:has(#flow-rights-access),body.printing-plan a[href*="github.com/ZvanAllen/ontario-access-demo/issues"]{display:none!important}
+ body.printing-plan pre{white-space:pre-wrap;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+@media(forced-colors:active){.plan-header{--on-dark:CanvasText;--on-dark-muted:CanvasText;--on-dark-accent:ButtonText;--dark-surface:Canvas;--dark-raised:Canvas}}
+
