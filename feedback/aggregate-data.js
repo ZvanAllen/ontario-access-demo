@@ -1,0 +1,1 @@
+window.OpenDossierFeedbackAggregates = Object.freeze([]);

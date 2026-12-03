@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; worker-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Feedback</title><link rel="stylesheet" href="../design-tokens.css"><link rel="stylesheet" href="feedback.css">
+<script src="../config.js" defer></script><script src="config.js" defer></script><script src="data.js" defer></script><script src="aggregate-data.js" defer></script><script src="feedback.js" defer></script></head>
+<body><a class="skip" href="#main" data-t="skip">Skip to content</a><header><a id="home" href="../index.html"><span id="brand"></span></a><a id="language" href="#lang=fr" lang="fr">Français</a></header>
+<main id="main" tabindex="-1"><h1 data-t="heading">Help improve the guide</h1><p id="closed" class="notice" data-t="closed">Feedback collection is not open yet.</p>
+<p data-t="intro">Share how your request went, or point out information that needs a change.</p>
+<div id="choices" class="choices"><button type="button" id="choose-outcome" data-t="chooseOutcome">Share a request outcome</button><button type="button" id="choose-correction" data-t="chooseCorrection">Suggest a correction</button></div>
+<form id="report" hidden autocomplete="off"><fieldset id="fields"><legend id="form-title"></legend>
+<div class="field"><label id="place-label" data-t="place">Where did you ask for records?</label><details id="place-picker"><summary id="place-choice" aria-labelledby="place-label place-choice" data-t="choosePlace">Choose a place</summary><div id="places" role="group" aria-labelledby="place-label"></div></details></div>
+<div id="outcome-fields">
+<label class="field"><span data-t="record">What kind of record?</span><select id="record" required></select></label>
+<fieldset class="field month-year"><legend data-t="month">When did you send the request?</legend><label><span data-t="monthOnly">Month</span><select id="month" required></select></label><label><span data-t="yearOnly">Year</span><input id="year" type="number" inputmode="numeric" step="1" required></label></fieldset>
+<label class="field"><span data-t="outcome">What happened?</span><select id="outcome"><option value="received" data-t="received">Received the records</option><option value="partial" data-t="partial">Received some records</option><option value="refused" data-t="refused">Request refused</option><option value="no_reply" data-t="no_reply">No reply yet</option></select></label>
+<label class="field"><span data-t="days">Days until the first reply (optional)</span><input id="days" type="number" inputmode="numeric" min="0" max="730" step="1"></label>
+<label class="field"><span data-t="fee">Amount charged in Canadian dollars (optional)</span><input id="fee" type="number" inputmode="decimal" min="0" max="5000" step="0.01"></label>
+</div>
+<div id="correction-fields" hidden>
+<label class="field"><span data-t="field">What needs a change?</span><select id="correction-field"><option value="route" data-t="route">How to ask</option><option value="portal" data-t="portal">Portal link</option><option value="form" data-t="form">Request form</option><option value="contact" data-t="contact">Office contact</option><option value="fee" data-t="feeField">Cost</option><option value="reply_time" data-t="reply_time">Reply time</option><option value="format" data-t="format">Record format</option><option value="status" data-t="status">Place closed or moved</option><option value="language" data-t="translation">French or English wording</option></select></label>
+<label class="field"><span data-t="issue">What is wrong?</span><select id="issue"><option value="incorrect" data-t="incorrect">Information is incorrect</option><option value="broken_link" data-t="broken_link">Link does not work</option><option value="out_of_date" data-t="out_of_date">Information is out of date</option><option value="missing" data-t="missing">Information is missing</option><option value="language_problem" data-t="language_problem">Wording needs a change</option></select></label>
+<label class="field" id="proposal-label"><span data-t="proposal">Suggested value (optional)</span><select id="proposal-choice"></select><input id="proposal-number" type="number" hidden></label>
+<label class="check"><input id="office" type="checkbox"><span data-t="office">I work for this records office.</span></label><p class="small" data-t="officeNote">We check reports from offices by using their official contact details. We do this before we mark them as confirmed. You do not need to give a staff name or email here.</p>
+</div>
+<p class="small" data-t="privacy">These choices go to the project team only when you select Send. Leave out names, birth dates and health details. This service stores no accounts, comments, files or IP addresses. We review reports before we show grouped results.</p>
+<label class="check"><input id="consent" type="checkbox" required><span data-t="consent">I agree to send these choices for review and grouped summaries.</span></label>
+<button class="primary" id="send" type="submit" data-t="send">Send for review →</button><button id="clear" type="button" data-t="clear">Clear choices</button>
+</fieldset></form>
+<p id="message" role="status" aria-live="polite"></p>
+<p id="contact-line" hidden><a id="private-contact" rel="noreferrer noopener" target="_blank" data-t="privateContact">Contact the project team</a></p>
+<section aria-labelledby="aggregate-title"><h2 id="aggregate-title" data-t="aggregateTitle">What people report</h2><p data-t="aggregateNote">We show a summary for each three-month period only after we review at least 10 reports for the same place. We round the numbers. These are reports of what people experienced, not wait times the place has promised.</p><div id="aggregates"></div></section>
+<footer><a id="privacy-link" href="../index.html#lang=en" data-t="back">Back to the guide</a></footer>
+</main></body></html>

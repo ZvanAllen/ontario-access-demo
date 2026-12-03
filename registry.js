@@ -2,6 +2,8 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id),lang=()=>document.documentElement.lang==='fr'?'fr':'en';
+const number=value=>window.NavigatorLocale?.number(value,lang())||String(value);
+const display=value=>window.NavigatorLocale?.textDates(value,lang())||value;
 const text=(en,fr)=>lang()==='fr'?fr:en;
 let bundle=null,limit=48;
 function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;}
@@ -13,7 +15,7 @@ function renderCards(){
  const query=$('registry-search').value.trim().toLocaleLowerCase(),area=$('registry-region').value,tier=$('registry-tier').value;
  const rows=bundle.records.filter(r=>(area==='all'||r.ottawa)&&(tier==='all'||(tier==='verified'?usable(r):!usable(r)))&&`${r.name_en} ${r.name_fr} ${r.region} ${(r.aliases||[]).join(' ')}`.toLocaleLowerCase().includes(query));
  const cards=$('registry-cards');cards.replaceChildren();const shown=Math.min(rows.length,limit);
- $('registry-count').textContent=text(`${rows.length} entries · showing ${shown}`,`${rows.length} entrées · ${shown} affichées`);
+ $('registry-count').textContent=text(`${number(rows.length)} entries · showing ${number(shown)}`,`${number(rows.length)} entrées · ${number(shown)} affichées`);
  if(!rows.length)cards.append(node('p',text('No matching entries.','Aucune entrée correspondante.')));
  for(const r of rows.slice(0,limit)){
   const card=node('article',undefined,'card registry-card');card.dataset.custodian=r.custodian_id;card.dataset.tier=usable(r)?'verified':'directory';
@@ -30,10 +32,10 @@ function renderCards(){
     if(key==='record_types')value=(value||'').split(';').filter(Boolean).map(id=>{const t=bundle.record_types.find(t=>t.record_type_id===id);return t?.['name_'+lang()]||id;}).join(' · ');
     if(key==='access_route')value=(value||'').split(';').map(v=>({portal:['Portal','Portail'],email:['Email','Courriel'],fax:['Fax','Télécopieur'],form:['Form','Formulaire'],mail:['Mail','Courrier'],phone:['Phone','Téléphone'],in_person:['In person','En personne'],physical_media:['Physical media','Support physique']}[v]||[v,v])[lang()==='fr'?1:0]).join(' · ');
     const fallback=key==='fees'?text('Fee not published; ask when you request.','Frais non publiés; renseignez-vous au moment de la demande.'):text('Not published.','Non publié.');
-    dl.append(node('dt',text(en,fr)),node('dd',value||fallback));
+    dl.append(node('dt',text(en,fr)),node('dd',display(value||fallback)));
    }
    card.append(dl);
-   if(r.guidance?.steps?.[lang()]){const steps=node('ol');for(const step of r.guidance.steps[lang()])steps.append(node('li',step));card.append(steps);}
+   if(r.guidance?.steps?.[lang()]){const steps=node('ol');for(const step of r.guidance.steps[lang()])steps.append(node('li',display(step)));card.append(steps);}
    for(const u of r.guidance?.portal_url||r.portal_url||[]){const a=link(u,text('Open the portal','Ouvrir le portail'));if(a)card.append(a);}
    for(const u of r.guidance?.request_form_url||r.request_form_url||[]){const a=link(u,text('Official request form','Formulaire officiel de demande'));if(a)card.append(a);}
   }

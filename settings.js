@@ -7,6 +7,7 @@
  function render(){
   const root=document.getElementById('view-settings');if(!root)return;
   root.replaceChildren();const heading=node('div','');heading.className='view-heading';heading.append(node('h1',choose('Settings','Réglages'),'settings-title'));root.append(heading);
+  const offline=node('section','');offline.id='settings-offline';root.append(offline);window.NavigatorOffline?.render(offline);
   const card=node('div','');card.className='card settings-card';card.append(node('h2',choose('Records inbox · beta','Boîte de dossiers · bêta')));
   card.append(node('p',choose('Keep PDFs and images on this device, protected with your passphrase. This early version is optional.','Conservez des PDF et des images sur cet appareil, protégés par votre phrase secrète. Cette première version est facultative.')));
   card.append(node('p',choose('Your passphrase cannot be recovered. Keep copies of your original files.','Votre phrase secrète ne peut pas être récupérée. Gardez une copie de vos fichiers originaux.')));

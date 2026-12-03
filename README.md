@@ -5,8 +5,9 @@ Choose a record type and place of care, including an uncertain location, then
 prepare a request for yourself or someone you help. Download a letter or a supported
 official PDF filled in your browser. Examples, the directory and follow-up guidance
 are also available. Describe a record and place in English or French to start locally.
-My requests offers opt-in metadata tracking and calendar reminders. Settings offers
-a passphrase-protected records inbox beta on this device.
+My records brings saved plans, request tracking, calendar reminders and the encrypted
+local inbox beta together. Settings offers optional installation and offline access.
+About links to data quality and the prepared feedback page; collection is not open.
 The website runs from static files with no model calls or keys.
 
 The project is led by Zack van Allen and Xin Ke Law-Gallagher.
