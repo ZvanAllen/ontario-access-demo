@@ -71,7 +71,7 @@ h1[tabindex]:focus-visible,h2[tabindex]:focus-visible{outline:2px solid var(--ac
  body.printing-plan .step-action{display:block;min-height:0;padding:var(--space-2);border:0;text-align:left}
  body.printing-plan .source-link{display:block;min-height:0;padding:0}
  body.printing-plan a[href^="http"]::after{display:block;font-weight:var(--font-weight-body)}
- body.printing-plan .what-if:has(#flow-rights-access),body.printing-plan a[href*="github.com/ZvanAllen/ontario-access-demo/issues"]{display:none!important}
+ body.printing-plan .what-if:has(#flow-rights-access),body.printing-plan .report-link{display:none!important}
  body.printing-plan pre{white-space:pre-wrap;overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

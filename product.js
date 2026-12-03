@@ -21,7 +21,7 @@ function issueUrl(id='page'){
  const safeId=typeof id==='string'&&/^[a-z0-9-]{1,100}$/.test(id)?id:'page';
  const title=brand+': '+safeId;
  const body=choose('Describe the incorrect link or public information. Please do not include names, health details, documents or other personal information.','Indiquez le lien ou le détail public à corriger. Ne joignez ni nom, ni détail de santé, ni document privé.');
- return 'https://github.com/ZvanAllen/ontario-access-demo/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+ return window.OpenDossierConfig.repositoryUrl+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
 }
 function addProblemLink(parent,id){const a=node('a',choose('Report a problem','Signaler un problème'),'report-link');a.href=issueUrl(id);a.target='_blank';a.rel='noopener noreferrer';parent.append(a);return a;}
 function addReviewStatus(parent,entry,links){
@@ -91,7 +91,7 @@ function translate(){
  'about-contact':['A project contact method will be added here. For a website or directory issue, use Report a problem.','Un moyen de joindre le projet sera ajouté ici. Pour un problème du site ou du répertoire, utilisez Signaler un problème.'],
  'about-report':['Report a problem','Signaler un problème'],'report-problem':['Report a problem','Signaler un problème']};
  for(const[id,values]of Object.entries(copy))$(id).textContent=choose(...values).replaceAll('__PRODUCT_NAME__',brand);
- if($('about-feedback'))$('about-feedback').href='./feedback/index.html#lang='+language();
+ if($('start-here')){$('start-here').textContent=choose('Start here','Commencez ici');$('start-here').href='./start.html#'+language();}if($('about-feedback'))$('about-feedback').href='./feedback/index.html#lang='+language();
  $('about-data-quality').href='./data-quality.html#'+language();$('about-report').href=issueUrl('about');$('privacy-report').href=issueUrl('privacy');$('report-problem').href=issueUrl(current);measureMasthead();
 }
 // The translated navigation can wrap, including when a person zooms the page.
@@ -103,7 +103,7 @@ $('about-rights-link').addEventListener('click',()=>window.NavigatorRights?.open
 $('about-privacy-link').addEventListener('click',()=>{view('privacy');$('privacy-title').focus();});
 function setLanguage(value){document.documentElement.lang=value==='fr'?'fr':'en';window.history?.replaceState(null,'','#'+language());translate();$('language').dispatchEvent(new Event('change'));}
 $('language').addEventListener('click',event=>{event.preventDefault();setLanguage(language()==='fr'?'en':'fr');});
-document.documentElement.lang=/^#(?:fr$|records-fr$|lang=fr(?:&|$)|requests\/[a-z0-9-]+\/followup\?lang=fr$)/.test(window.location?.hash||'')?'fr':'en';
+document.documentElement.lang=/^#(?:fr$|records-fr$|example=(?:discharge|imaging|parent)&lang=fr$|lang=fr(?:&|$)|requests\/[a-z0-9-]+\/followup\?lang=fr$)/.test(window.location?.hash||'')?'fr':'en';
 // Keep one navigation landmark: header on desktop, footer on phones.
 if(window.matchMedia){const desktop=window.matchMedia('(min-width: 960px)'),nav=$('main-navigation'),footer=nav.nextElementSibling;const placeNavigation=()=>{if(desktop.matches)$('masthead').insertBefore(nav,$('language').parentElement);else footer.before(nav);measureMasthead();};desktop.addEventListener('change',placeNavigation);placeNavigation();}
 window.addEventListener('resize',measureMasthead);
