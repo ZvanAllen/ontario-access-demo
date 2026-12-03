@@ -27,14 +27,14 @@ function renderCards(){
    const dl=node('dl');
    for(const[key,en,fr]of fields){let value=r[key];
     const gkey=key==='contact_en'||key==='contact_fr'?'contact':key,gv=r.guidance?.[gkey];
-    if(gv&&typeof gv==='object'&&!Array.isArray(gv))value=gv[lang()];
+    if(gv&&typeof gv==='object'&&!Array.isArray(gv))value=gv[lang()];if(r.not_published?.[gkey])value=r.not_published[gkey][lang()];
     if(key==='access_route'&&Array.isArray(gv))value=gv.join(';');
     if(key==='record_types')value=(value||'').split(';').filter(Boolean).map(id=>{const t=bundle.record_types.find(t=>t.record_type_id===id);return t?.['name_'+lang()]||id;}).join(' · ');
     if(key==='access_route')value=(value||'').split(';').map(v=>({portal:['Portal','Portail'],email:['Email','Courriel'],fax:['Fax','Télécopieur'],form:['Form','Formulaire'],mail:['Mail','Courrier'],phone:['Phone','Téléphone'],in_person:['In person','En personne'],physical_media:['Physical media','Support physique']}[v]||[v,v])[lang()==='fr'?1:0]).join(' · ');
-    const fallback=key==='fees'?text('Fee not published; ask when you request.','Frais non publiés; renseignez-vous au moment de la demande.'):text('Not published.','Non publié.');
+    const fallback=key==='fees'?text('Fee needs checking; ask when you request.','Frais à confirmer; renseignez-vous au moment de la demande.'):text('Needs checking.','À confirmer.');
     dl.append(node('dt',text(en,fr)),node('dd',display(value||fallback)));
    }
-   card.append(dl);
+   card.append(dl);if(r.not_published?.request_form_url){const note=node('p',r.not_published.request_form_url[lang()]);note.id='registry-form-absence-'+r.custodian_id;card.append(note);}
    if(r.guidance?.steps?.[lang()]){const steps=node('ol');for(const step of r.guidance.steps[lang()])steps.append(node('li',display(step)));card.append(steps);}
    for(const u of r.guidance?.portal_url||r.portal_url||[]){const a=link(u,text('Open the portal','Ouvrir le portail'));if(a)card.append(a);}
    for(const u of r.guidance?.request_form_url||r.request_form_url||[]){const a=link(u,text('Official request form','Formulaire officiel de demande'));if(a)card.append(a);}
