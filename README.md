@@ -13,7 +13,7 @@ tracking. Plans, guides and letters can be printed. Blank PDF templates load onl
 when requested; the initial page is checked against a slow-mobile performance budget.
 The website runs from static files with no model calls or keys.
 
-The project is led by Zack van Allen and Xin Ke Law-Gallagher.
+The project is led by Zack van Allen, Xin Ke Law-Gallagher and Max Lê.
 
 OpenDossier is an independent project, not affiliated with or endorsed by a
 hospital or the Government of Ontario. It helps people find and request records;

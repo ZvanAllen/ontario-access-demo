@@ -24,7 +24,7 @@ function issueUrl(id='page'){
  return window.OpenDossierConfig.repositoryUrl+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
 }
 function addProblemLink(parent,id){const a=node('a',choose('Report a problem','Signaler un problème'),'report-link');a.href=issueUrl(id);a.target='_blank';a.rel='noopener noreferrer';parent.append(a);return a;}
-function addReviewStatus(parent,entry,links){
+function reviewState(entry){
  const checked=entry.last_checked||entry.reviewed_on||entry.verified_on||'';
  const confirmed=entry.human_confirmed_on||(!entry.draft&&entry.reviewed_on)||entry.verified_on||'';
  const level=Number(entry.verification_level??(entry.tier==='verified'||entry.draft===false?3:0));
@@ -32,10 +32,14 @@ function addReviewStatus(parent,entry,links){
  const flagged=entry.needs_recheck===true||entry.needs_recheck==='true';
  const changed=flagged&&entry.source_changed===true;
  const reviewDue=flagged||Boolean(stale);
- const label=choose('Last checked ','Dernière vérification : ')+(checked?(window.NavigatorLocale?.date(checked,language())||checked):choose('not recorded','date non indiquée'));
+ return {checked,confirmed,level,changed,reviewDue,phone:entry.human_confirmed_method==='phone'};
+}
+function addReviewStatus(parent,entry,links){
+ const {checked,confirmed,level,changed,reviewDue,phone}=reviewState(entry);
+ const label=level<1?choose('Not yet checked','Pas encore vérifié'):choose('Last checked ','Dernière vérification : ')+(checked?(window.NavigatorLocale?.date(checked,language())||checked):choose('not recorded','date non indiquée'));
  const a=sourceLink((links||entry.source_urls||entry.sources||[])[0],label,entry['name_'+language()]||entry.name_en||entry.name||'')||node('span',label);
  a.className='checked-date';parent.append(a);
- if(confirmed&&level===3&&!reviewDue){const badge=node('span',choose('Confirmed by our team ','Confirmé par notre équipe le ')+(window.NavigatorLocale?.date(confirmed,language())||confirmed),'confirmed-badge');parent.append(badge);}
+ if(confirmed&&level===3&&!reviewDue){const badge=node('span',(phone?choose('Confirmed by phone ','Confirmé par téléphone le '):choose('Confirmed by our team ','Confirmé par notre équipe le '))+(window.NavigatorLocale?.date(confirmed,language())||confirmed),'confirmed-badge');parent.append(badge);}
  if(reviewDue){const name=typeof entry.name==='object'?entry.name[language()]||entry.name.en:entry['name_'+language()]||entry.name_en||choose('the organization','l’organisme');const notice=changed?choose('This page has changed. Check the details with ','La page a changé. Avant de faire la demande, vérifiez ces détails avec '):choose('These details need a new check. Ask ','Ces détails sont à revoir. Vérifiez-les avec ');parent.append(node('p',notice+name+'.','change-notice'));}
 }
 // Reviewed display copy only. Exact matches preserve unreviewed and private text.
@@ -54,7 +58,7 @@ function translate(){
  'about-scope':['The tool helps you find and request records. It does not give medical advice, log into portals or submit requests.','L’outil vous aide à trouver et à demander des dossiers. Il ne donne pas de conseils médicaux, ne se connecte pas aux portails et n’envoie pas de demandes.'],
  'about-independent-title':['An independent project','Un projet indépendant'],
  'about-independent':['__PRODUCT_NAME__ is not affiliated with or endorsed by any hospital or the Government of Ontario.','__PRODUCT_NAME__ n’est affilié à aucun hôpital ni au gouvernement de l’Ontario et n’est pas approuvé par ces organismes.'],
- 'about-team':['The project is led by Zack van Allen and Xin Ke Law-Gallagher.','Le projet est dirigé conjointement par Zack van Allen et Xin Ke Law-Gallagher.'],
+ 'about-team':['The project is led by Zack van Allen, Xin Ke Law-Gallagher and Max Lê.','Le projet est dirigé conjointement par Zack van Allen, Xin Ke Law-Gallagher et Max Lê.'],
  'about-privacy-title':['Your information stays with you','Vos renseignements restent avec vous'],
  'about-privacy':['What you type stays on this device. We never see it. Forms and letters stay in this browser tab until you choose to keep a copy.','Les renseignements personnels des formulaires et des lettres restent dans votre onglet. L’application ne les transmet ni au projet, ni à un service d’IA, ni à un fournisseur de soins.'],
  'about-external':['Read how local fields, downloads, hosting and external links work.','Découvrez le fonctionnement des champs locaux, des téléchargements, de l’hébergement et des liens externes.'],
@@ -110,7 +114,7 @@ window.addEventListener('resize',measureMasthead);
 if(window.ResizeObserver)new window.ResizeObserver(measureMasthead).observe($('masthead'));
 $('brand-home').addEventListener('click',event=>{event.preventDefault();window.NavigatorFlow?.reset();view('flow');});
 function icon(name){const source=window.OpenDossierIcons?.[name];if(!source||typeof DOMParser==='undefined')return null;const svg=new DOMParser().parseFromString(source,'image/svg+xml').documentElement;if(svg.localName!=='svg')return null;const n=document.importNode(svg,true);n.setAttribute('aria-hidden','true');n.setAttribute('focusable','false');n.setAttribute('class','record-icon');return n;}
-window.NavigatorProduct={view,translate,setLanguage,readable,issueUrl,sourceLink,addReviewStatus,addProblemLink,icon};
+window.NavigatorProduct={view,translate,setLanguage,readable,issueUrl,sourceLink,reviewState,addReviewStatus,addProblemLink,icon};
 window.addEventListener('hashchange',()=>{if(/^#records-(en|fr)$/.test(window.location.hash)){document.documentElement.lang=window.location.hash.endsWith('fr')?'fr':'en';translate();$('language').dispatchEvent(new Event('change'));view('requests');}});
 translate();view('flow');
 })();

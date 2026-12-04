@@ -34,18 +34,22 @@ const title=r=>r['name_'+lang()]||r.name_en;
 const types={hospital:['Hospital','Hôpital'],lab:['Laboratory','Laboratoire'],imaging:['Imaging clinic','Clinique d’imagerie'],primary_care:['Family doctor or clinic','Médecin de famille ou clinique'],public_health:['Public health','Santé publique'],home_care:['Home care','Soins à domicile'],paramedic:['Paramedic service','Service paramédic'],regulator:['Complaints and access guidance','Plaintes et conseils sur l’accès'],other:['Other organization','Autre organisme'],long_term_care:['Long-term care','Soins de longue durée']};
 const groups={hospitals:['Hospitals','Hôpitaux'],labs:['Labs','Laboratoires'],imaging:['Imaging','Imagerie'],clinics:['Clinics and home care','Cliniques et soins à domicile'],public:['Public bodies','Organismes publics'],other:['Other places and care types','Autres lieux et types de soins']};
 const icons={hospitals:'folder-heart',labs:'test-tubes',imaging:'scan',clinics:'stethoscope',public:'house-plus',other:'file-text'};
-const levels=[['L0 · Directory link','L0 · Lien du répertoire'],['L1 · Source checked','L1 · Source vérifiée'],['L2 · Cross-checked','L2 · Sources recoupées'],['L3 · Team confirmed','L3 · Confirmé par l’équipe']];
 let bundle=null,limit=48,selected='',returnId='',filterOpen=false;
 const expanded=new Set(),closed=new Set();
 function node(tag,value,cls){const n=document.createElement(tag);if(value!==undefined)n.textContent=String(value);if(cls)n.className=cls;return n;}
 function button(id,label,fn,cls){const b=node('button',label,cls);b.id=id;b.type='button';b.addEventListener('click',fn);return b;}
 function link(value,label,context){return window.NavigatorProduct.sourceLink(value,label,context);}
 function focus(id){const n=$(id);if(n){n.focus();n.scrollIntoView?.({block:'nearest'});}}
-function due(r){return r.needs_recheck===true||r.needs_recheck==='true'||Boolean(r.last_checked&&Date.now()-Date.parse(r.last_checked+'T00:00:00Z')>90*86400000);}
 function badge(rows){
- const minimum=Math.min(...rows.map(level)),review=rows.some(due),label=review?'L'+minimum+' · '+text('Review due','À revoir'):text(...levels[minimum]);
- const b=node('span','L'+minimum+(review?' ↻':''),'directory-badge'+(review?' directory-review':minimum===3?' directory-confirmed':''));
- const description=(rows.length>1?text('Lowest level across this organization’s entries: ','Niveau le plus bas parmi les entrées de cet organisme : '):'')+label;
+ const states=rows.map(window.NavigatorProduct.reviewState),minimum=Math.min(...states.map(s=>s.level));
+ // A group earns only a status shared by every member. A pending check never
+ // looks confirmed; its explanation is shown once in that entry's detail.
+ if(minimum<2||states.some(s=>s.reviewDue))return null;
+ const confirmed=minimum===3&&states.every(s=>s.confirmed),label=confirmed?text('Confirmed','Confirmé'):text('Checked','Vérifié');
+ const b=node('span',label,'directory-badge'+(confirmed?' directory-confirmed':''));
+ const state=states[0],date=confirmed?state.confirmed:state.checked;
+ const status=confirmed?(states.every(s=>s.phone)?text('Confirmed by phone','Confirmé par téléphone'):text('Confirmed by our team','Confirmé par notre équipe')):text('Checked','Vérifié');
+ const description=rows.length>1?(confirmed?text('Every listed entry is confirmed. Open the details for dates.','Chaque entrée affichée est confirmée. Ouvrez les détails pour les dates.'):text('Every listed entry is checked. Open the details for dates.','Chaque entrée affichée est vérifiée. Ouvrez les détails pour les dates.')):status+(date?' · '+(window.NavigatorLocale?.date(date,lang())||date):'');
  b.setAttribute('aria-label',description);b.title=description;return b;
 }
 function areaLabel(rows){const areas=[...new Set(rows.flatMap(r=>(r.region||'').split(';').map(v=>v.trim()).filter(Boolean)))];return areas.length<=2?areas.join(' · '):text(`${number(areas.length)} areas`,`${number(areas.length)} secteurs`);}
@@ -62,7 +66,7 @@ function buildShell(){
 }
 function rowButton(row,id,rows){
  const b=button(id,undefined,()=>openDetail(row.custodian_id,id),'directory-row-main');const icon=window.NavigatorProduct.icon?.(icons[groupType(row.type)]);if(icon)b.append(icon);
- const copy=node('span',undefined,'directory-row-copy');copy.append(node('span',title(row),'directory-row-name'),node('span',areaLabel(rows||[row]),'directory-row-meta'));b.append(copy,badge([row]));return b;
+ const copy=node('span',undefined,'directory-row-copy');copy.append(node('span',title(row),'directory-row-name'),node('span',areaLabel(rows||[row]),'directory-row-meta'));b.append(copy);const status=badge([row]);if(status)b.append(status);return b;
 }
 function renderCards(){
  if(!bundle)return;
@@ -79,7 +83,7 @@ function renderCards(){
   for(const g of entries){const item=node('li',undefined,'directory-entry');item.dataset.organization=g.organization_id;const row=node('div',undefined,'directory-row');row.dataset.organization=g.organization_id;
    const openId='registry-open-'+g.organization_id,b=button(openId,undefined,()=>openDetail(g.primary_custodian_id,openId),'directory-row-main');const icon=window.NavigatorProduct.icon?.(icons[kind]);if(icon)b.append(icon);
    const copy=node('span',undefined,'directory-row-copy'),meta=areaLabel(g.matching);copy.append(node('span',title(g),'directory-row-name'));
-   copy.append(node('span',meta+(g.site_ids.length?(g.site_ids.length===1?text(' · 1 location',' · 1 lieu'):text(` · ${number(g.site_ids.length)} locations`,` · ${number(g.site_ids.length)} lieux`)):''),'directory-row-meta'));b.append(copy,badge(g.members));row.append(b);
+   copy.append(node('span',meta+(g.site_ids.length?(g.site_ids.length===1?text(' · 1 location',' · 1 lieu'):text(` · ${number(g.site_ids.length)} locations`,` · ${number(g.site_ids.length)} lieux`)):''),'directory-row-meta'));b.append(copy);const status=badge(g.members);if(status)b.append(status);row.append(b);
    const other=g.members.filter(r=>r.custodian_id!==g.primary_custodian_id);
    if(other.length){const sid='registry-sites-'+g.organization_id,toggle=button('registry-expand-'+g.organization_id,expanded.has(g.organization_id)?'−':'+',()=>{const isOpen=!expanded.has(g.organization_id);if(isOpen)expanded.add(g.organization_id);else expanded.delete(g.organization_id);$(sid).hidden=!isOpen;toggle.textContent=isOpen?'−':'+';toggle.setAttribute('aria-expanded',String(isOpen));},'directory-expand');toggle.setAttribute('aria-expanded',String(expanded.has(g.organization_id)));toggle.setAttribute('aria-controls',sid);toggle.setAttribute('aria-label',text('Locations and entries for ','Lieux et entrées de ')+title(g));row.append(toggle);item.append(row);const sites=node('ul',undefined,'directory-sites');sites.id=sid;sites.hidden=!expanded.has(g.organization_id);for(const r of other){const li=node('li');li.append(rowButton(r,'registry-site-'+r.custodian_id));sites.append(li);}item.append(sites);}else item.append(row);
    list.append(item);
@@ -110,7 +114,7 @@ function openDetail(id,from){const r=bundle.records.find(r=>r.custodian_id===id)
  $('registry-list').hidden=true;panel.hidden=false;$('view-registry').setAttribute('aria-labelledby','registry-detail-title');heading.focus({preventScroll:true});panel.scrollIntoView?.({block:'start'});
 }
 function translate(){
- const copy={'registry-title':['Directory','Répertoire'],'registry-search-label':['Search by name, record type or area','Recherche par nom, type de dossier ou secteur'],'registry-filters':['Filters','Filtres'],'registry-badge-help':['L0: links only. L1: official source checked. L2: cross-checked. L3: team confirmed. ↻: review due. A group shows its lowest entry level.','L0 : liens seulement. L1 : source officielle vérifiée. L2 : sources recoupées. L3 : confirmé par l’équipe. ↻ : à revoir. Un groupe affiche le niveau le plus bas de ses entrées.'],'registry-region-label':['Area','Région'],'registry-record-label':['Record type','Type de dossier'],'registry-tier-label':['Information available','Renseignements disponibles'],'region-ottawa':['Ottawa area','Région d’Ottawa'],'region-all':['All Ontario','Tout l’Ontario'],'record-all':['All record types','Tous les types de dossiers'],'tier-all':['All entries','Toutes les entrées'],'tier-verified':['Access details','Modalités d’accès'],'tier-directory':['Directory links','Liens du répertoire'],'registry-more':['Show more organizations','Afficher plus d’organismes']};
+ const copy={'registry-title':['Directory','Répertoire'],'registry-search-label':['Search by name, record type or area','Recherche par nom, type de dossier ou secteur'],'registry-filters':['Filters','Filtres'],'registry-badge-help':['Checked means sources agree or stayed the same across checks. Confirmed means a person on our team checked the details. A group label applies to every listed entry. Open an entry for dates and anything still to check.','Vérifié signifie que les sources concordent ou restent les mêmes au fil des vérifications. Confirmé signifie qu’une personne de notre équipe a vérifié les détails. Le libellé d’un groupe vaut pour chaque entrée. Ouvrez une entrée pour voir les dates et les points à vérifier.'],'registry-region-label':['Area','Région'],'registry-record-label':['Record type','Type de dossier'],'registry-tier-label':['Information available','Renseignements disponibles'],'region-ottawa':['Ottawa area','Région d’Ottawa'],'region-all':['All Ontario','Tout l’Ontario'],'record-all':['All record types','Tous les types de dossiers'],'tier-all':['All entries','Toutes les entrées'],'tier-verified':['Access details','Modalités d’accès'],'tier-directory':['Directory links','Liens du répertoire'],'registry-more':['Show more organizations','Afficher plus d’organismes']};
  for(const[id,values]of Object.entries(copy))$(id).textContent=text(...values);
  $('registry-search').placeholder=text('Search directory','Rechercher');
  const select=$('registry-record-type'),chosen=select.value;select.replaceChildren();const all=node('option',text('All record types','Tous les types de dossiers'));all.id='record-all';all.value='all';select.append(all);for(const type of bundle?.record_types||[]){const option=node('option',recordLabels[type.record_type_id]?.[lang()==='fr'?1:0]||type['name_'+lang()]);option.value=type.record_type_id;select.append(option);}select.value=chosen||'all';renderCards();if(selected)openDetail(selected);

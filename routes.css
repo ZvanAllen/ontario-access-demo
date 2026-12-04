@@ -6,6 +6,7 @@
 .request-route > * + * { margin-top: var(--space-3); }
 .request-route button { display: block; width: 100%; margin-top: var(--space-3); }
 .route-selected { color: var(--accent); font-weight: var(--font-weight-label); }
+.route-delivery { font-weight: var(--font-weight-label); }
 .route-destination p { white-space: pre-line; overflow-wrap: anywhere; }
 .route-steps { padding-left: var(--space-5); list-style: decimal; }
 .timeline .route-steps > li { padding: 0; margin: 0 0 var(--space-2); border: 0; list-style: decimal; }
