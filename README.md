@@ -8,6 +8,9 @@ are also available. Describe a record and place in English or French to start lo
 My records brings saved plans, request tracking, calendar reminders and the encrypted
 local inbox beta together. Settings offers optional installation and offline access.
 About links to data quality and the prepared feedback page; collection is not open.
+The request planner combines several records and places, with ready-to-send email
+drafts and optional calendar downloads. Saving progress is an explicit local choice.
+Suggested follow-up dates are separate from receipt-based response deadlines.
 Plans include bilingual rights guides and correction/disagreement letters with local
 tracking. Plans, guides and letters can be printed. Blank PDF templates load only
 when requested; the initial page is checked against a slow-mobile performance budget.
